@@ -6,10 +6,15 @@ export const COLORS = {
     PRIMARY: {
         MAIN: '#4C34D9',
     },
+    SECONDARY: {
+        MAIN: '#7C3AED',
+        LIGHT: '#F0F0FE',
+        DARK: '#3B1FA8',
+        CONTRAST_TEXT: '#FFFFFF',
+    },
     BACKGROUND: {
         DEFAULT: '#EEEEFD',
         PAPER: '#FFFFFF',
-        SUBTLE: '#F0F0FE',
     },
     TEXT: {
         PRIMARY: '#02030B',
