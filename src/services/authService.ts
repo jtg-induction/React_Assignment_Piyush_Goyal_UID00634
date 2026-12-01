@@ -1,0 +1,40 @@
+import type { GitHubUser } from '@app-types';
+
+const GITHUB_USER_URL = 'https://api.github.com/user';
+
+export const loginWithPat = async (
+    username: string,
+    token: string,
+): Promise<GitHubUser> => {
+    let response: Response;
+
+    try {
+        response = await fetch(GITHUB_USER_URL, {
+            headers: {
+                Authorization: `Bearer ${token.trim()}`,
+            },
+        });
+    } catch {
+        throw new Error(
+            'Unable to connect to GitHub. Check your internet connection.',
+        );
+    }
+
+    if (response.status === 401) {
+        throw new Error('Invalid or expired Personal Access Token');
+    }
+
+    if (!response.ok) {
+        throw new Error('GitHub authentication failed. Please try again.');
+    }
+
+    const user = (await response.json()) as GitHubUser;
+
+    if (user.login.toLowerCase() !== username.trim().toLowerCase()) {
+        throw new Error(
+            `Token belongs to "${user.login}", not "${username.trim()}"`,
+        );
+    }
+
+    return user;
+};

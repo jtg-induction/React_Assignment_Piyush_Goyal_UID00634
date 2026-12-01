@@ -1,0 +1,76 @@
+import type { GitHubUser } from '@app-types';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import {
+    type AuthSession,
+    clearAuth,
+    loadAuth,
+    loginWithPat,
+    saveAuth,
+} from '@services';
+
+interface AuthState {
+    user: GitHubUser | null;
+    token: string | null;
+    loading: boolean;
+    error: string | null;
+}
+
+const savedAuth = loadAuth();
+
+const initialState: AuthState = {
+    user: savedAuth?.user ?? null,
+    token: savedAuth?.token ?? null,
+    loading: false,
+    error: null,
+};
+
+export const loginUser = createAsyncThunk<
+    AuthSession,
+    { username: string; token: string },
+    { rejectValue: string }
+>('auth/loginUser', async ({ username, token }, { rejectWithValue }) => {
+    try {
+        const user = await loginWithPat(username, token);
+        const session = { user, token: token.trim() };
+        saveAuth(session);
+        return session;
+    } catch (err) {
+        const message = err instanceof Error ? err.message : 'Login failed';
+        return rejectWithValue(message);
+    }
+});
+
+const authSlice = createSlice({
+    name: 'auth',
+    initialState,
+    reducers: {
+        clearAuthError: (state) => {
+            state.error = null;
+        },
+        logout: (state) => {
+            state.user = null;
+            state.token = null;
+            state.error = null;
+            clearAuth();
+        },
+    },
+    extraReducers: (builder) => {
+        builder
+            .addCase(loginUser.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(loginUser.fulfilled, (state, action) => {
+                state.loading = false;
+                state.user = action.payload.user;
+                state.token = action.payload.token;
+            })
+            .addCase(loginUser.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload ?? 'Login failed';
+            });
+    },
+});
+
+export const { clearAuthError, logout } = authSlice.actions;
+export default authSlice.reducer;
