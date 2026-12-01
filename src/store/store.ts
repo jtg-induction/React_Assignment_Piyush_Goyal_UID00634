@@ -1,10 +1,10 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
+import authReducer from './slices/authSlice';
 import type { RootState } from './store.type';
 
 export const rootReducer = combineReducers({
-    // Temporary placeholder so Redux boots cleanly until we add auth, profile, search, and suggestions slices
-    _placeholder: (state: Record<string, unknown> = {}) => state,
+    auth: authReducer,
 });
 
 export const setupStore = (preloadedState?: Partial<RootState>) =>
