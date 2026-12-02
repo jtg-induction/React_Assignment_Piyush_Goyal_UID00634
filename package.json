@@ -11,21 +11,24 @@
         "lint": "eslint --fix .",
         "lint:fix": "eslint --fix .",
         "preview": "vite preview",
-        "pre-commit": "npm run prettier && npm run lint",
-        "prettier": "npx prettier --write ./",
-        "postinstall": "husky install"
+        "prettier": "prettier --write ./",
+        "postinstall": "husky",
+        "test": "vitest run"
     },
     "dependencies": {
         "@emotion/react": "11.14.0",
         "@emotion/styled": "11.14.0",
         "@mui/icons-material": "6.4.1",
         "@mui/material": "6.4.1",
-        "@reduxjs/toolkit": "^2.15.0",
+        "@reduxjs/toolkit": "2.15.0",
         "react": "19.0.0",
         "react-dom": "19.0.0",
-        "react-redux": "^9.3.1"
+        "react-redux": "9.3.1"
     },
     "devDependencies": {
+        "@testing-library/dom": "10.4.2",
+        "@testing-library/jest-dom": "6.6.3",
+        "@testing-library/react": "16.3.3",
         "@types/eslint-plugin-jsx-a11y": "6",
         "@types/node": "22.10.7",
         "@types/react": "19.0.7",
@@ -40,6 +43,7 @@
         "eslint-plugin-simple-import-sort": "12.1.1",
         "globals": "15.14.0",
         "husky": "9.1.7",
+        "jsdom": "31.0.1",
         "lint-staged": "15.4.1",
         "prettier": "3.4.2",
         "sharp": "0.33.5",
@@ -48,7 +52,8 @@
         "typescript-eslint": "8.21.0",
         "vite": "6.0.11",
         "vite-plugin-image-optimizer": "1.1.8",
-        "vite-tsconfig-paths": "5.1.4"
+        "vite-tsconfig-paths": "6.1.1",
+        "vitest": "3.2.4"
     },
     "packageManager": "yarn@4.19.0"
 }

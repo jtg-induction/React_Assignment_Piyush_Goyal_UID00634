@@ -1,6 +1,6 @@
 import type { PaletteOptions } from '@mui/material/styles';
 
-import { COLORS } from '@constant';
+import { COLORS } from '@constants';
 
 /* Custom Palette */
 export const palette: PaletteOptions = {
@@ -22,17 +22,5 @@ export const palette: PaletteOptions = {
     },
     success: {
         main: COLORS.STATUS.SUCCESS,
-    },
-    header: {
-        main: COLORS.HEADER.MAIN,
-        border: COLORS.HEADER.BORDER,
-        textPrimary: COLORS.HEADER.TEXT_PRIMARY,
-        textSecondary: COLORS.HEADER.TEXT_SECONDARY,
-    },
-    surface: {
-        subtle: COLORS.BACKGROUND.SUBTLE,
-        border: COLORS.BORDER.LIGHT,
-        inputBorder: COLORS.BORDER.INPUT,
-        profileBanner: COLORS.GRADIENT.PROFILE_BANNER,
     },
 };
