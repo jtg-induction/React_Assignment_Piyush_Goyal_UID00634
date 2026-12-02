@@ -1,18 +1,17 @@
-import { createTheme } from '@mui/material/styles';
+import { SCALING_FACTOR } from 'constants/theme.constant';
 
-import { SCALING_FACTOR } from '@constant';
+import { createTheme } from '@mui/material/styles';
 
 /* Customized MUI components themes */
 import { components } from './components';
 /* Customized foundation themes */
-import { breakpoints, mixins, palette, typography } from './foundations';
+import { mixins, palette, typography } from './foundations';
 
 /* 
 Initialize the theme with base theme elements (excluding typography styles and spacing to ensure the theme has correct breakpoints and pxToRem function set.)
 */
 let theme = createTheme({
     palette,
-    breakpoints,
     mixins,
     components,
     typography: {
