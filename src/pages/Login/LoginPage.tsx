@@ -4,13 +4,13 @@ import type { FormEvent } from 'react';
 import { Navigate } from 'react-router-dom';
 
 import { ROUTES } from '@constants';
-import { validateLogin, type ValidationErrors } from '@services';
 import {
     clearAuthError,
     loginUser,
     useAppDispatch,
     useAppSelector,
 } from '@stores';
+import { validateLogin, type ValidationErrors } from '@utils';
 
 import { LoginForm } from './LoginForm';
 

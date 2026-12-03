@@ -40,7 +40,7 @@ export const Header = () => {
 
     const handleLogout = () => {
         dispatch(logout());
-        void navigate(ROUTES.LOGIN);
+        void navigate(ROUTES.LOGIN, { replace: true });
     };
 
     return (

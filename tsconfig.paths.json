@@ -10,7 +10,8 @@
             "@services": ["services/index"],
             "@stores": ["stores/index"],
             "@themes": ["themes/index"],
-            "@app-types": ["types/index"]
+            "@app-types": ["types/index"],
+            "@utils": ["utils/index"]
         }
     }
 }
