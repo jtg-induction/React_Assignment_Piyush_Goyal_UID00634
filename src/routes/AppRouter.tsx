@@ -4,6 +4,8 @@ import { AppLayout } from '@components';
 import { ROUTES } from '@constants';
 import { LoginPage, NotFoundPage, ProfilePage, SuggestionsPage } from '@pages';
 
+import { ProtectedRoute } from './ProtectedRoute';
+
 export const AppRouter = () => (
     <BrowserRouter>
         <Routes>
@@ -13,11 +15,13 @@ export const AppRouter = () => (
                     element={<Navigate to={ROUTES.LOGIN} replace />}
                 />
                 <Route path={ROUTES.LOGIN} element={<LoginPage />} />
-                <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
-                <Route
-                    path={ROUTES.SUGGESTIONS}
-                    element={<SuggestionsPage />}
-                />
+                <Route element={<ProtectedRoute />}>
+                    <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+                    <Route
+                        path={ROUTES.SUGGESTIONS}
+                        element={<SuggestionsPage />}
+                    />
+                </Route>
                 <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
             </Route>
         </Routes>

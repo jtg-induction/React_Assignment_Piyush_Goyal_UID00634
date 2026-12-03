@@ -1,12 +1,7 @@
 import type { GitHubUser } from '@app-types';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import {
-    type AuthSession,
-    clearAuth,
-    loadAuth,
-    loginWithPat,
-    saveAuth,
-} from '@services';
+import { loginWithPat } from '@services';
+import { type AuthSession, clearAuth, loadAuth, saveAuth } from '@utils';
 
 interface AuthState {
     user: GitHubUser | null;

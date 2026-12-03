@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import authReducer from './authSlice';
+import authReducer from './auth.slice';
 
 describe('authSlice', () => {
     it('returns the initial state', () => {

@@ -32,7 +32,7 @@ export const loginWithPat = async (
 
     if (user.login.toLowerCase() !== username.trim().toLowerCase()) {
         throw new Error(
-            `Token belongs to "${user.login}", not "${username.trim()}"`,
+            'Username does not match the provided Personal Access Token.',
         );
     }
 
