@@ -8,6 +8,12 @@ export const palette: PaletteOptions = {
     primary: {
         main: COLORS.PRIMARY.MAIN,
     },
+    secondary: {
+        main: COLORS.SECONDARY.MAIN,
+        light: COLORS.SECONDARY.LIGHT,
+        dark: COLORS.SECONDARY.DARK,
+        contrastText: COLORS.SECONDARY.CONTRAST_TEXT,
+    },
     background: {
         default: COLORS.BACKGROUND.DEFAULT,
         paper: COLORS.BACKGROUND.PAPER,
