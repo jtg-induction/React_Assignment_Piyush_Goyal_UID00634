@@ -1,16 +1,13 @@
 import { outlinedInputClasses } from '@mui/material/OutlinedInput';
-import type { Components } from '@mui/material/styles';
+import type { Components, Theme } from '@mui/material/styles';
 
 import InterBoldWoff2 from '@assets/fonts/inter/inter-bold.woff2';
 import InterMediumWoff2 from '@assets/fonts/inter/inter-medium.woff2';
 import InterRegularWoff2 from '@assets/fonts/inter/inter-regular.woff2';
 import InterSemiBoldWoff2 from '@assets/fonts/inter/inter-semibold.woff2';
 import { COLORS } from '@constants';
-import { typography } from '@theme';
 
-const { typographyUtil } = typography;
-
-export const components: Components = {
+export const components: Components<Theme> = {
     MuiCssBaseline: {
         styleOverrides: {
             html: {
@@ -53,22 +50,22 @@ export const components: Components = {
             disableElevation: true,
         },
         styleOverrides: {
-            root: {
-                borderRadius: typographyUtil.pxToRem(8),
-                padding: `${typographyUtil.pxToRem(8)} ${typographyUtil.pxToRem(18)}`,
-            },
+            root: ({ theme }) => ({
+                borderRadius: theme.typography.pxToRem(8),
+                padding: `${theme.typography.pxToRem(8)} ${theme.typography.pxToRem(18)}`,
+            }),
         },
     },
     MuiOutlinedInput: {
         styleOverrides: {
-            root: {
-                borderRadius: typographyUtil.pxToRem(10),
+            root: ({ theme }) => ({
+                borderRadius: theme.typography.pxToRem(10),
                 backgroundColor: COLORS.BACKGROUND.PAPER,
 
                 [`& .${outlinedInputClasses.notchedOutline}`]: {
                     borderColor: COLORS.BORDER.INPUT,
                 },
-            },
+            }),
         },
     },
 };

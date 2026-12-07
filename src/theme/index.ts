@@ -29,4 +29,4 @@ theme = createTheme(theme, {
     },
 });
 
-export { theme, typography };
+export { theme };
