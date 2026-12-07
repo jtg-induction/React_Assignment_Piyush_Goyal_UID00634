@@ -1,6 +1,6 @@
-import { SCALING_FACTOR } from 'constants/theme.constant';
-
 import { createTheme } from '@mui/material/styles';
+
+import { SCALING_FACTOR } from '@constants';
 
 /* Customized MUI components themes */
 import { components } from './components';
@@ -29,4 +29,4 @@ theme = createTheme(theme, {
     },
 });
 
-export { theme };
+export { theme, typography };

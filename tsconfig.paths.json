@@ -4,8 +4,9 @@
         "paths": {
             "@assets/*": ["assets/*"],
             "@constants": ["constants/index"],
-            "@store": ["stores/index"],
-            "@theme": ["themes/index"]
+            "@components": ["components/index"],
+            "@store": ["store/index"],
+            "@theme": ["theme/index"]
         }
     }
 }

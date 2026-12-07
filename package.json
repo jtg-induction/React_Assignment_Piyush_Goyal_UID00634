@@ -1,5 +1,5 @@
 {
-    "name": "react-mui-base-template",
+    "name": "github-explorer",
     "description": "",
     "private": true,
     "version": "0.0.0",
@@ -8,7 +8,7 @@
         "dev": "vite",
         "build": "tsc -b && vite build",
         "build:dev": "tsc -b && vite build --mode development",
-        "lint": "eslint --fix .",
+        "lint": "eslint .",
         "lint:fix": "eslint --fix .",
         "preview": "vite preview",
         "prettier": "prettier --write ./",
