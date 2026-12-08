@@ -1,1 +1,1 @@
-export type { GitHubUser } from './auth';
+export type { GitHubUser, GitHubUserSummary } from './auth';

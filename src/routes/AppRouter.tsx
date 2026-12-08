@@ -2,7 +2,13 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
 import { AppLayout } from '@components';
 import { ROUTES } from '@constants';
-import { LoginPage, NotFoundPage, ProfilePage, SuggestionsPage } from '@pages';
+import {
+    LoginPage,
+    NotFoundPage,
+    ProfilePage,
+    SuggestionsPage,
+    UserSearchPage,
+} from '@pages';
 
 import { ProtectedRoute } from './ProtectedRoute';
 
@@ -13,6 +19,7 @@ export const AppRouter = () => (
     <BrowserRouter>
         <Routes>
             <Route element={<AppLayout />}>
+                <Route path={ROUTES.ROOT} element={<UserSearchPage />} />
                 <Route
                     path={ROUTES.ROOT}
                     element={<Navigate to={ROUTES.LOGIN} replace />}

@@ -1,35 +1,41 @@
+import { useState } from 'react';
+
 import { NavLink, useNavigate } from 'react-router-dom';
 
-import { Search } from '@mui/icons-material';
-import { Container, InputAdornment, Stack, Typography } from '@mui/material';
+import {
+    Container,
+    IconButton,
+    Menu,
+    MenuItem,
+    Stack,
+    Typography,
+} from '@mui/material';
 
 import { ROUTES } from '@constants';
 import { logout, useAppDispatch, useAppSelector } from '@store';
 
 import {
+    HeaderAvatar,
     LogoIcon,
     LogoLink,
     NavButton,
-    SearchField,
     StyledAppBar,
     StyledToolbar,
 } from './Header.styles';
-
-const AUTH_LINKS = [
-    { label: 'Who to Follow', path: ROUTES.SUGGESTIONS },
-    { label: 'My Profile', path: ROUTES.PROFILE },
-];
+import { UserSearchBox } from './UserSearchBox';
 
 /**
- * Top application navigation bar displaying the brand logo, user search input,
+ * Top application navigation bar displaying the brand logo, user search box,
  * and authentication-aware navigation actions.
  */
 export const Header = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const user = useAppSelector((state) => state.auth.user);
+    const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
 
     const handleLogout = () => {
+        setMenuAnchor(null);
         dispatch(logout());
         void navigate(ROUTES.LOGIN, { replace: true });
     };
@@ -50,39 +56,56 @@ export const Header = () => {
                             </Typography>
                         </LogoLink>
 
-                        <SearchField
-                            size="small"
-                            placeholder="Search GitHub users..."
-                            slotProps={{
-                                htmlInput: {
-                                    'aria-label': 'Search GitHub users',
-                                },
-                                input: {
-                                    startAdornment: (
-                                        <InputAdornment position="start">
-                                            <Search fontSize="small" />
-                                        </InputAdornment>
-                                    ),
-                                },
-                            }}
-                        />
+                        <UserSearchBox />
                     </Stack>
 
-                    <Stack direction="row" spacing={1} alignItems="center">
+                    <Stack direction="row" spacing={1.5} alignItems="center">
                         {user ? (
                             <>
-                                {AUTH_LINKS.map((link) => (
-                                    <NavButton
-                                        key={link.path}
-                                        component={NavLink}
-                                        to={link.path}
-                                    >
-                                        {link.label}
-                                    </NavButton>
-                                ))}
-                                <NavButton onClick={handleLogout}>
-                                    Logout
+                                <NavButton
+                                    component={NavLink}
+                                    to={ROUTES.SUGGESTIONS}
+                                >
+                                    Who to Follow
                                 </NavButton>
+
+                                <IconButton
+                                    size="small"
+                                    aria-label="Account menu"
+                                    onClick={(e) =>
+                                        setMenuAnchor(e.currentTarget)
+                                    }
+                                >
+                                    <HeaderAvatar
+                                        src={user.avatar_url}
+                                        alt={user.login}
+                                    />
+                                </IconButton>
+
+                                <Menu
+                                    anchorEl={menuAnchor}
+                                    open={Boolean(menuAnchor)}
+                                    onClose={() => setMenuAnchor(null)}
+                                    anchorOrigin={{
+                                        vertical: 'bottom',
+                                        horizontal: 'right',
+                                    }}
+                                    transformOrigin={{
+                                        vertical: 'top',
+                                        horizontal: 'right',
+                                    }}
+                                >
+                                    <MenuItem
+                                        component={NavLink}
+                                        to={ROUTES.PROFILE}
+                                        onClick={() => setMenuAnchor(null)}
+                                    >
+                                        My Profile
+                                    </MenuItem>
+                                    <MenuItem onClick={handleLogout}>
+                                        Logout
+                                    </MenuItem>
+                                </Menu>
                             </>
                         ) : (
                             <NavButton component={NavLink} to={ROUTES.LOGIN}>
