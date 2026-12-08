@@ -6,6 +6,9 @@ import { LoginPage, NotFoundPage, ProfilePage, SuggestionsPage } from '@pages';
 
 import { ProtectedRoute } from './ProtectedRoute';
 
+/**
+ * Configures client-side application routes for public and protected pages.
+ */
 export const AppRouter = () => (
     <BrowserRouter>
         <Routes>

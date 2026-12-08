@@ -19,6 +19,10 @@ const initialState: AuthState = {
     error: null,
 };
 
+/**
+ * Authenticates the user with a GitHub username and Personal Access Token,
+ * persisting the session on success.
+ */
 export const loginUser = createAsyncThunk<
     AuthSession,
     { username: string; token: string },
@@ -35,13 +39,18 @@ export const loginUser = createAsyncThunk<
     }
 });
 
+/**
+ * Redux slice managing authentication state, user session, and login errors.
+ */
 const authSlice = createSlice({
     name: 'auth',
     initialState,
     reducers: {
+        /** Resets the current authentication error message. */
         clearAuthError: (state) => {
             state.error = null;
         },
+        /** Clears the user session from Redux state and browser storage. */
         logout: (state) => {
             state.user = null;
             state.token = null;

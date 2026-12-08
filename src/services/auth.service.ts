@@ -2,6 +2,14 @@ import type { GitHubUser } from '@app-types';
 
 const GITHUB_USER_URL = 'https://api.github.com/user';
 
+/**
+ * Authenticates a GitHub user via Personal Access Token and verifies that the
+ * returned account matches the provided username.
+ *
+ * @param username - Expected GitHub login handle.
+ * @param token - GitHub Personal Access Token.
+ * @returns The authenticated GitHub user profile.
+ */
 export const loginWithPat = async (
     username: string,
     token: string,
