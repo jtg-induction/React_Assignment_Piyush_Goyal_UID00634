@@ -4,14 +4,7 @@ import { NavLink } from 'react-router-dom';
 
 import { GitHub } from '@mui/icons-material';
 import type { ButtonProps } from '@mui/material';
-import {
-    AppBar,
-    Button,
-    outlinedInputClasses,
-    styled,
-    TextField,
-    Toolbar,
-} from '@mui/material';
+import { AppBar, Avatar, Button, styled, Toolbar } from '@mui/material';
 
 type NavButtonLinkProps = {
     component?: ElementType;
@@ -40,18 +33,11 @@ export const LogoIcon = styled(GitHub)(({ theme }) => ({
     fontSize: theme.typography.pxToRem(26),
 }));
 
-export const SearchField = styled(TextField)(({ theme }) => ({
-    width: theme.typography.pxToRem(260),
-    [`& .${outlinedInputClasses.root}`]: {
-        backgroundColor: theme.palette.grey[800],
-        color: theme.palette.common.white,
-    },
-    [`& .${outlinedInputClasses.notchedOutline}`]: {
-        borderColor: theme.palette.grey[700],
-    },
-    '& .MuiInputAdornment-root .MuiSvgIcon-root': {
-        color: theme.palette.grey[400],
-    },
+export const HeaderAvatar = styled(Avatar)(({ theme }) => ({
+    width: theme.typography.pxToRem(36),
+    height: theme.typography.pxToRem(36),
+    fontSize: theme.typography.pxToRem(15),
+    backgroundColor: theme.palette.primary.main,
 }));
 
 export const NavButton = styled(Button)<ButtonProps & NavButtonLinkProps>(

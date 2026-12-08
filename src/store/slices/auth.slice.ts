@@ -3,6 +3,8 @@ import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { loginWithPat } from '@services';
 import { type AuthSession, clearAuth, loadAuth, saveAuth } from '@utils';
 
+import { followGitHubUser } from './user.slice';
+
 interface AuthState {
     user: GitHubUser | null;
     token: string | null;
@@ -72,6 +74,12 @@ const authSlice = createSlice({
             .addCase(loginUser.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload ?? 'Login failed';
+            })
+            .addCase(followGitHubUser.fulfilled, (state) => {
+                if (state.user && state.token) {
+                    state.user.following += 1;
+                    saveAuth({ user: state.user, token: state.token });
+                }
             });
     },
 });
