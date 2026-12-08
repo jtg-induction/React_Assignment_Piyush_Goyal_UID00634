@@ -1,8 +1,16 @@
+/** Field-level validation error messages for the login form. */
 export interface ValidationErrors {
     username?: string;
     token?: string;
 }
 
+/**
+ * Validates the GitHub username and Personal Access Token inputs before submission.
+ *
+ * @param username - Raw username input value.
+ * @param token - Raw Personal Access Token input value.
+ * @returns An object containing error messages for any invalid fields.
+ */
 export const validateLogin = (
     username: string,
     token: string,

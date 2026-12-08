@@ -1,13 +1,11 @@
 import type { FormEvent } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 
-import { GitHub, Visibility, VisibilityOff } from '@mui/icons-material';
+import { Visibility, VisibilityOff } from '@mui/icons-material';
 import {
     Alert,
     Box,
     Button,
-    Card,
-    CardContent,
     IconButton,
     InputAdornment,
     Link,
@@ -17,6 +15,14 @@ import {
 } from '@mui/material';
 
 import { ROUTES } from '@constants';
+
+import {
+    BrandBadge,
+    BrandIcon,
+    LoginCard,
+    LoginCardContent,
+    LoginContainer,
+} from './LoginForm.styles';
 
 interface LoginFormProps {
     username: string;
@@ -32,6 +38,9 @@ interface LoginFormProps {
     authError: string | null;
 }
 
+/**
+ * Presentational login form for signing in with a GitHub username and Personal Access Token.
+ */
 export const LoginForm = ({
     username,
     token,
@@ -45,32 +54,14 @@ export const LoginForm = ({
     loading,
     authError,
 }: LoginFormProps) => (
-    <Box
-        sx={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            minHeight: '75vh',
-        }}
-    >
-        <Card sx={{ width: '100%', maxWidth: '44rem' }}>
-            <CardContent sx={{ p: 8, '&:last-child': { pb: 8 } }}>
+    <LoginContainer>
+        <LoginCard>
+            <LoginCardContent>
                 <Stack spacing={5}>
                     <Stack spacing={2} alignItems="center" textAlign="center">
-                        <Box
-                            sx={(theme) => ({
-                                width: '5rem',
-                                height: '5rem',
-                                borderRadius: '1.2rem',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                backgroundColor: theme.palette.secondary.light,
-                                color: theme.palette.primary.main,
-                            })}
-                        >
-                            <GitHub sx={{ fontSize: '2.8rem' }} />
-                        </Box>
+                        <BrandBadge>
+                            <BrandIcon />
+                        </BrandBadge>
                         <Typography
                             variant="h4"
                             component="h1"
@@ -135,9 +126,7 @@ export const LoginForm = ({
                             />
 
                             {authError && (
-                                <Alert severity="error" sx={{ mb: 2 }}>
-                                    {authError}
-                                </Alert>
+                                <Alert severity="error">{authError}</Alert>
                             )}
 
                             <Button
@@ -152,19 +141,18 @@ export const LoginForm = ({
                         </Stack>
                     </Box>
 
-                    <Box textAlign="center">
+                    <Typography variant="body2" textAlign="center">
                         <Link
                             component={RouterLink}
                             to={ROUTES.ROOT}
                             underline="hover"
-                            variant="body2"
                             fontWeight={600}
                         >
                             Search GitHub users instead
                         </Link>
-                    </Box>
+                    </Typography>
                 </Stack>
-            </CardContent>
-        </Card>
-    </Box>
+            </LoginCardContent>
+        </LoginCard>
+    </LoginContainer>
 );
