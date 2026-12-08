@@ -45,6 +45,49 @@ export const components: Components<Theme> = {
             ],
         },
     },
+    MuiAppBar: {
+        defaultProps: {
+            position: 'sticky',
+            elevation: 0,
+        },
+        styleOverrides: {
+            root: ({ theme }) => ({
+                backgroundColor: theme.palette.grey[900],
+                color: theme.palette.common.white,
+            }),
+        },
+    },
+    MuiToolbar: {
+        defaultProps: {
+            disableGutters: true,
+        },
+        styleOverrides: {
+            root: ({ theme }) => ({
+                minHeight: theme.typography.pxToRem(64),
+            }),
+        },
+    },
+    MuiCard: {
+        defaultProps: {
+            elevation: 0,
+        },
+        styleOverrides: {
+            root: ({ theme }) => ({
+                borderRadius: theme.typography.pxToRem(16),
+                border: `1px solid ${theme.palette.divider}`,
+            }),
+        },
+    },
+    MuiCardContent: {
+        styleOverrides: {
+            root: ({ theme }) => ({
+                padding: theme.spacing(8),
+                '&:last-child': {
+                    paddingBottom: theme.spacing(8),
+                },
+            }),
+        },
+    },
     MuiButton: {
         defaultProps: {
             disableElevation: true,

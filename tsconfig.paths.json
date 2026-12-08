@@ -9,6 +9,7 @@
             "@provider": ["provider/index"],
             "@components": ["components/index"],
             "@pages": ["pages/index"],
+            "@hooks": ["hooks/index"],
             "@routes": ["routes/index"],
             "@services": ["services/index"],
             "@store": ["store/index"],
