@@ -5,7 +5,8 @@ yarn-debug.log*
 yarn-error.log*
 
 # Files
-.yarn
+.yarn/*
+!.yarn/releases
 node_modules
 dist
 .env
@@ -15,3 +16,4 @@ dist
 .idea
 .DS_Store
 *.sw?
+*.tsbuildinfo
