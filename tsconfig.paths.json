@@ -4,7 +4,7 @@
         "paths": {
             "@assets/*": ["assets/*"],
             "@constants": ["constants/index"],
-            "@components": ["components/index"],
+            "@provider": ["provider/index"],
             "@store": ["store/index"],
             "@theme": ["theme/index"]
         }
