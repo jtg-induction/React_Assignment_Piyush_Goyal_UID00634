@@ -1,21 +1,18 @@
-import type { ElementType } from 'react';
-import type { NavLinkProps } from 'react-router-dom';
 import { NavLink } from 'react-router-dom';
 
-import { GitHub } from '@mui/icons-material';
 import type { ButtonProps } from '@mui/material';
 import {
     AppBar,
     Button,
+    inputAdornmentClasses,
     outlinedInputClasses,
     styled,
+    svgIconClasses,
     TextField,
     Toolbar,
 } from '@mui/material';
 
-type NavButtonLinkProps = {
-    component?: ElementType;
-} & Partial<Pick<NavLinkProps, 'to'>>;
+import type { NavButtonLinkProps } from './Header.type';
 
 export const StyledAppBar = styled(AppBar)(({ theme }) => ({
     backgroundColor: theme.palette.grey[900],
@@ -36,10 +33,6 @@ export const LogoLink = styled(NavLink)(({ theme }) => ({
     color: 'inherit',
 }));
 
-export const LogoIcon = styled(GitHub)(({ theme }) => ({
-    fontSize: theme.typography.pxToRem(26),
-}));
-
 export const SearchField = styled(TextField)(({ theme }) => ({
     width: theme.typography.pxToRem(260),
     [`& .${outlinedInputClasses.root}`]: {
@@ -49,7 +42,7 @@ export const SearchField = styled(TextField)(({ theme }) => ({
     [`& .${outlinedInputClasses.notchedOutline}`]: {
         borderColor: theme.palette.grey[700],
     },
-    '& .MuiInputAdornment-root .MuiSvgIcon-root': {
+    [`& .${inputAdornmentClasses.root} .${svgIconClasses.root}`]: {
         color: theme.palette.grey[400],
     },
 }));

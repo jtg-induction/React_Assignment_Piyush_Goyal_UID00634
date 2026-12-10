@@ -4,4 +4,3 @@ export {
     loadAuth,
     saveAuth,
 } from './authStorage.util';
-export { type ValidationErrors, validateLogin } from './authValidation.util';

@@ -1,7 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 
-import { AppLayout } from '@components';
 import { ROUTES } from '@constants';
+import { AppLayout } from '@layouts';
 import { LoginPage, NotFoundPage, ProfilePage, SuggestionsPage } from '@pages';
 
 import { ProtectedRoute } from './ProtectedRoute';

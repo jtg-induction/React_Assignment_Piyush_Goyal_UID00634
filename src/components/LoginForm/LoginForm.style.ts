@@ -1,4 +1,3 @@
-import { GitHub } from '@mui/icons-material';
 import { Card, CardContent, Stack, styled } from '@mui/material';
 
 export const LoginContainer = styled(Stack)({
@@ -27,8 +26,4 @@ export const BrandBadge = styled(Stack)(({ theme }) => ({
     justifyContent: 'center',
     backgroundColor: theme.palette.secondary.light,
     color: theme.palette.primary.main,
-}));
-
-export const BrandIcon = styled(GitHub)(({ theme }) => ({
-    fontSize: theme.typography.pxToRem(28),
 }));

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Navigate } from 'react-router-dom';
 
+import { LoginForm } from '@components';
 import { ROUTES } from '@constants';
 import {
     clearAuthError,
@@ -10,9 +11,8 @@ import {
     useAppDispatch,
     useAppSelector,
 } from '@store';
-import { validateLogin, type ValidationErrors } from '@utils';
 
-import { LoginForm } from './LoginForm';
+import { validateLogin, type ValidationErrors } from './Login.util';
 
 /**
  * Container page that manages login form state, input validation, authentication

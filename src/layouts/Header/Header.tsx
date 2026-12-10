@@ -1,19 +1,18 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 
-import { Search } from '@mui/icons-material';
+import { GitHub, Search } from '@mui/icons-material';
 import { Container, InputAdornment, Stack, Typography } from '@mui/material';
 
 import { ROUTES } from '@constants';
 import { logout, useAppDispatch, useAppSelector } from '@store';
 
 import {
-    LogoIcon,
     LogoLink,
     NavButton,
     SearchField,
     StyledAppBar,
     StyledToolbar,
-} from './Header.styles';
+} from './Header.style';
 
 const AUTH_LINKS = [
     { label: 'Who to Follow', path: ROUTES.SUGGESTIONS },
@@ -40,7 +39,11 @@ export const Header = () => {
                 <StyledToolbar disableGutters>
                     <Stack direction="row" spacing={4} alignItems="center">
                         <LogoLink to={ROUTES.ROOT}>
-                            <LogoIcon />
+                            <GitHub
+                                sx={(theme) => ({
+                                    fontSize: theme.typography.pxToRem(26),
+                                })}
+                            />
                             <Typography
                                 variant="h6"
                                 component="span"

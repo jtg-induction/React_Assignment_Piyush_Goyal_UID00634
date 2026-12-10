@@ -1,8 +1,8 @@
 /** Field-level validation error messages for the login form. */
-export interface ValidationErrors {
+export type ValidationErrors = {
     username?: string;
     token?: string;
-}
+};
 
 /**
  * Validates the GitHub username and Personal Access Token inputs before submission.

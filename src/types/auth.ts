@@ -1,4 +1,4 @@
-export interface GitHubUser {
+export type GitHubUser = {
     id: number;
     login: string;
     name: string | null;
@@ -8,4 +8,4 @@ export interface GitHubUser {
     public_repos: number;
     followers: number;
     following: number;
-}
+};

@@ -12,6 +12,7 @@
             "@services": ["services/index"],
             "@store": ["store/index"],
             "@theme": ["theme/index"],
+            "@layouts": ["layouts/index"],
             "@utils": ["utils/index"]
         }
     }

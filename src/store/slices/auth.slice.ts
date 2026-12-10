@@ -1,27 +1,31 @@
 import type { GitHubUser } from '@app-types';
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import {
+    createAsyncThunk,
+    createListenerMiddleware,
+    createSlice,
+} from '@reduxjs/toolkit';
 import { loginWithPat } from '@services';
 import { type AuthSession, clearAuth, loadAuth, saveAuth } from '@utils';
 
-interface AuthState {
+type AuthState = {
     user: GitHubUser | null;
     token: string | null;
     loading: boolean;
     error: string | null;
-}
+};
 
-const savedAuth = loadAuth();
-
-const initialState: AuthState = {
-    user: savedAuth?.user ?? null,
-    token: savedAuth?.token ?? null,
-    loading: false,
-    error: null,
+const getInitialState = (): AuthState => {
+    const savedAuth = loadAuth();
+    return {
+        user: savedAuth?.user ?? null,
+        token: savedAuth?.token ?? null,
+        loading: false,
+        error: null,
+    };
 };
 
 /**
- * Authenticates the user with a GitHub username and Personal Access Token,
- * persisting the session on success.
+ * Authenticates the user with a GitHub username and Personal Access Token.
  */
 export const loginUser = createAsyncThunk<
     AuthSession,
@@ -30,9 +34,7 @@ export const loginUser = createAsyncThunk<
 >('auth/loginUser', async ({ username, token }, { rejectWithValue }) => {
     try {
         const user = await loginWithPat(username, token);
-        const session = { user, token: token.trim() };
-        saveAuth(session);
-        return session;
+        return { user, token: token.trim() };
     } catch (err) {
         const message = err instanceof Error ? err.message : 'Login failed';
         return rejectWithValue(message);
@@ -44,18 +46,17 @@ export const loginUser = createAsyncThunk<
  */
 const authSlice = createSlice({
     name: 'auth',
-    initialState,
+    initialState: getInitialState,
     reducers: {
         /** Resets the current authentication error message. */
         clearAuthError: (state) => {
             state.error = null;
         },
-        /** Clears the user session from Redux state and browser storage. */
+        /** Clears the user session from Redux state. */
         logout: (state) => {
             state.user = null;
             state.token = null;
             state.error = null;
-            clearAuth();
         },
     },
     extraReducers: (builder) => {
@@ -77,4 +78,20 @@ const authSlice = createSlice({
 });
 
 export const { clearAuthError, logout } = authSlice.actions;
-export default authSlice.reducer;
+export const authReducer = authSlice.reducer;
+
+export const authListenerMiddleware = createListenerMiddleware();
+
+authListenerMiddleware.startListening({
+    actionCreator: loginUser.fulfilled,
+    effect: (action) => {
+        saveAuth(action.payload);
+    },
+});
+
+authListenerMiddleware.startListening({
+    actionCreator: logout,
+    effect: () => {
+        clearAuth();
+    },
+});
