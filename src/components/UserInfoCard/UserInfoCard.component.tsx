@@ -12,7 +12,6 @@ import {
 } from '@mui/icons-material';
 import { Box, Divider, Link, Stack, Typography } from '@mui/material';
 
-import type { GitHubUser } from '@app-types';
 import type { ConnectionType } from '@services';
 
 import {
@@ -24,14 +23,8 @@ import {
     ProfileCard,
     StatIconBox,
     StatTile,
-} from './UserInfoCard.styles';
-
-interface UserInfoCardProps {
-    user: GitHubUser;
-    showFollowButton?: boolean;
-    onFollow?: () => void;
-    onStatClick?: (type: ConnectionType) => void;
-}
+} from './UserInfoCard.style';
+import type { UserInfoCardProps } from './UserInfoCard.type';
 
 const formatUrl = (url: string) =>
     /^https?:\/\//i.test(url) ? url : `https://${url}`;

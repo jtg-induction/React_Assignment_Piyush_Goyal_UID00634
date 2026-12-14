@@ -4,7 +4,8 @@ import { useSearchParams } from 'react-router-dom';
 
 import { Alert, Box, CircularProgress, Typography } from '@mui/material';
 
-import { UserConnectionsDialog, UserInfoCard } from '@components';
+import { UserInfoCard } from '@components';
+import { UserConnectionsContainer } from '@containers';
 import type { ConnectionType } from '@services';
 import {
     followGitHubUser,
@@ -77,7 +78,7 @@ export const UserSearchPage = () => {
                     />
 
                     {connectionType && (
-                        <UserConnectionsDialog
+                        <UserConnectionsContainer
                             open
                             onClose={() => setConnectionType(null)}
                             username={searchedUser.login}

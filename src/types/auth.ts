@@ -1,11 +1,11 @@
-export interface GitHubUserSummary {
+export type GitHubUserSummary = {
     id: number;
     login: string;
     avatar_url: string;
     html_url: string;
-}
+};
 
-export interface GitHubUser extends GitHubUserSummary {
+export type GitHubUser = GitHubUserSummary & {
     name: string | null;
     bio: string | null;
     location: string | null;

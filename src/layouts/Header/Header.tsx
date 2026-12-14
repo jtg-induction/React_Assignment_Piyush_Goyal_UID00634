@@ -1,21 +1,15 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 
-import { GitHub, Search } from '@mui/icons-material';
-import {
-    Button,
-    Container,
-    InputAdornment,
-    Stack,
-    Typography,
-} from '@mui/material';
+import { GitHub } from '@mui/icons-material';
+import { Button, Container, Stack, Typography } from '@mui/material';
 
 import { ROUTES } from '@constants';
+import { UserSearchContainer } from '@containers';
 import { logout, useAppDispatch, useAppSelector } from '@store';
 
 import {
     LogoLink,
     NavButton,
-    SearchField,
     StyledAppBar,
     StyledToolbar,
 } from './Header.style';
@@ -50,23 +44,7 @@ export const Header = () => {
                                 GitHub Explorer
                             </Typography>
                         </LogoLink>
-
-                        <SearchField
-                            size="small"
-                            placeholder="Search GitHub users..."
-                            slotProps={{
-                                htmlInput: {
-                                    'aria-label': 'Search GitHub users',
-                                },
-                                input: {
-                                    startAdornment: (
-                                        <InputAdornment position="start">
-                                            <Search fontSize="small" />
-                                        </InputAdornment>
-                                    ),
-                                },
-                            }}
-                        />
+                        <UserSearchContainer />
                     </Stack>
 
                     <Stack direction="row" spacing={1} alignItems="center">
