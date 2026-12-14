@@ -6,4 +6,5 @@ export {
     followUser,
     searchGitHubUsers,
     type SearchUsersResponse,
+    fetchSuggestedUsers,
 } from './user.service';
