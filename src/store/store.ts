@@ -1,16 +1,20 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 
+import { authListenerMiddleware, authReducer } from './slices/auth.slice';
+import { uiReducer } from './slices/ui.slice';
 import type { RootState } from './store.type';
 
 export const rootReducer = combineReducers({
-    // Temporary placeholder so Redux boots cleanly until we add auth, profile, search, and suggestions slices
-    _placeholder: (state: Record<string, unknown> = {}) => state,
+    auth: authReducer,
+    ui: uiReducer,
 });
 
 export const setupStore = (preloadedState?: Partial<RootState>) =>
     configureStore({
         reducer: rootReducer,
         preloadedState,
+        middleware: (getDefaultMiddleware) =>
+            getDefaultMiddleware().prepend(authListenerMiddleware.middleware),
     });
 
 export const store = setupStore();

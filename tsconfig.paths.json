@@ -2,11 +2,19 @@
     "compilerOptions": {
         "baseUrl": "./src",
         "paths": {
+            "@app-types": ["types/index"],
             "@assets/*": ["assets/*"],
             "@constants": ["constants/index"],
+            "@containers": ["containers/index"],
             "@provider": ["provider/index"],
+            "@components": ["components/index"],
+            "@pages": ["pages/index"],
+            "@routes": ["routes/index"],
+            "@services": ["services/index"],
             "@store": ["store/index"],
-            "@theme": ["theme/index"]
+            "@theme": ["theme/index"],
+            "@layouts": ["layouts/index"],
+            "@utils": ["utils/index"]
         }
     }
 }

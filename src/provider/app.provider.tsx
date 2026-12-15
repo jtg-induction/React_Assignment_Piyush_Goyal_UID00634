@@ -5,16 +5,20 @@ import { CssBaseline, type Theme, ThemeProvider } from '@mui/material';
 
 import type { Store } from '@reduxjs/toolkit';
 
-export interface AppProviderProps extends PropsWithChildren {
+export type AppProviderProps = PropsWithChildren<{
     store: Store;
     theme: Theme;
-}
+}>;
 
-export const AppProviders = ({ children, store, theme }: AppProviderProps) => (
-    <Provider store={store}>
-        <ThemeProvider theme={theme}>
-            <CssBaseline />
-            {children}
-        </ThemeProvider>
-    </Provider>
-);
+export const AppProviders = (props: AppProviderProps) => {
+    const { children, store, theme } = props;
+
+    return (
+        <Provider store={store}>
+            <ThemeProvider theme={theme}>
+                <CssBaseline />
+                {children}
+            </ThemeProvider>
+        </Provider>
+    );
+};
