@@ -1,23 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 import { useSearchParams } from 'react-router-dom';
 
 import { Alert, Box, CircularProgress, Typography } from '@mui/material';
 
-import { UserInfoCard } from '@components';
-import { UserConnectionsContainer } from '@containers';
-import type { ConnectionType } from '@services';
+import { ProfilePage } from '@pages';
 import {
+    clearSearchedUser,
     followGitHubUser,
     searchGitHubUser,
     useAppDispatch,
     useAppSelector,
 } from '@store';
 
-/**
- * Displays the profile card, follow action, and connections modal for a user
- * specified via the `?user=` query parameter.
- */
 export const UserSearchPage = () => {
     const [searchParams] = useSearchParams();
     const username = searchParams.get('user')?.trim() ?? '';
@@ -27,13 +22,12 @@ export const UserSearchPage = () => {
     const { searchedUser, loading, error } = useAppSelector(
         (state) => state.user,
     );
-    const [connectionType, setConnectionType] = useState<ConnectionType | null>(
-        null,
-    );
 
     useEffect(() => {
         if (username) {
             void dispatch(searchGitHubUser(username));
+        } else {
+            dispatch(clearSearchedUser());
         }
     }, [dispatch, username]);
 
@@ -48,6 +42,16 @@ export const UserSearchPage = () => {
         if (!searchedUser) return;
         void dispatch(followGitHubUser(searchedUser.login));
     };
+
+    if (username && !loading && !error && searchedUser) {
+        return (
+            <ProfilePage
+                user={searchedUser}
+                showFollowButton={showFollowButton}
+                onFollow={handleFollow}
+            />
+        );
+    }
 
     return (
         <Box
@@ -66,31 +70,6 @@ export const UserSearchPage = () => {
 
             {username && !loading && error && (
                 <Alert severity="error">{error}</Alert>
-            )}
-
-            {username && !loading && !error && searchedUser && (
-                <>
-                    <UserInfoCard
-                        user={searchedUser}
-                        showFollowButton={showFollowButton}
-                        onFollow={handleFollow}
-                        onStatClick={setConnectionType}
-                    />
-
-                    {connectionType && (
-                        <UserConnectionsContainer
-                            open
-                            onClose={() => setConnectionType(null)}
-                            username={searchedUser.login}
-                            type={connectionType}
-                            totalCount={
-                                connectionType === 'followers'
-                                    ? searchedUser.followers
-                                    : searchedUser.following
-                            }
-                        />
-                    )}
-                </>
             )}
         </Box>
     );

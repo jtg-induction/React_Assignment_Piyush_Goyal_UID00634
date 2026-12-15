@@ -1,1 +1,1 @@
-export { UserSearchContainer } from './UserSearch.container';
+export { UserSearch } from './UserSearch.container';

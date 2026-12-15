@@ -1,16 +1,7 @@
 import { NavLink } from 'react-router-dom';
 
 import type { ButtonProps } from '@mui/material';
-import {
-    AppBar,
-    Button,
-    inputAdornmentClasses,
-    outlinedInputClasses,
-    styled,
-    svgIconClasses,
-    TextField,
-    Toolbar,
-} from '@mui/material';
+import { AppBar, Button, styled, Toolbar } from '@mui/material';
 
 import type { NavButtonLinkProps } from './Header.type';
 
@@ -33,20 +24,6 @@ export const LogoLink = styled(NavLink)(({ theme }) => ({
     gap: theme.spacing(2),
     textDecoration: 'none',
     color: 'inherit',
-}));
-
-export const SearchField = styled(TextField)(({ theme }) => ({
-    width: theme.typography.pxToRem(260),
-    [`& .${outlinedInputClasses.root}`]: {
-        backgroundColor: theme.palette.background.default,
-        color: theme.palette.text.primary,
-    },
-    [`& .${outlinedInputClasses.notchedOutline}`]: {
-        borderColor: theme.palette.divider,
-    },
-    [`& .${inputAdornmentClasses.root} .${svgIconClasses.root}`]: {
-        color: theme.palette.text.secondary,
-    },
 }));
 
 export const NavButton = styled(Button)<ButtonProps & NavButtonLinkProps>(

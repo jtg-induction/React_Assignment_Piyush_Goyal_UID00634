@@ -1,8 +1,7 @@
 import type { GitHubUser } from '@app-types';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { fetchGitHubUser, followUser } from '@services';
-
-import type { RootState } from '../store.type';
+import type { RootState } from '@store';
 
 interface UserState {
     searchedUser: GitHubUser | null;
@@ -53,7 +52,13 @@ export const followGitHubUser = createAsyncThunk<
 const userSlice = createSlice({
     name: 'user',
     initialState,
-    reducers: {},
+    reducers: {
+        clearSearchedUser: (state) => {
+            state.searchedUser = null;
+            state.loading = false;
+            state.error = null;
+        },
+    },
     extraReducers: (builder) => {
         builder
             .addCase(searchGitHubUser.pending, (state) => {
@@ -77,4 +82,5 @@ const userSlice = createSlice({
     },
 });
 
+export const { clearSearchedUser } = userSlice.actions;
 export default userSlice.reducer;

@@ -84,6 +84,7 @@ export const UserConnectionsDialog = ({
                         hasMore={hasMore}
                         scrollThreshold={0.8}
                         scrollableTarget={scrollContainerId}
+                        style={{ overflow: 'visible' }}
                         loader={
                             <LoaderBox>
                                 <CircularProgress size={24} />

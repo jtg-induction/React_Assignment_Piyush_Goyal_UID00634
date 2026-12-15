@@ -3,7 +3,12 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { ROUTES } from '@constants';
 import { LoginForm } from '@containers';
 import { AppLayout } from '@layouts';
-import { NotFoundPage, ProfilePage, SuggestionsPage, UserSearchPage } from '@pages';
+import {
+    NotFoundPage,
+    ProfilePage,
+    SuggestionsPage,
+    UserSearchPage,
+} from '@pages';
 
 import { ProtectedRoute } from './ProtectedRoute';
 

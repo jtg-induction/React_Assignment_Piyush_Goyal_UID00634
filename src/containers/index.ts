@@ -1,3 +1,3 @@
 export { LoginForm } from './Login';
-export { UserConnectionsContainer } from './UserConnections';
-export { UserSearchContainer } from './UserSearch';
+export { UserConnections } from './UserConnections';
+export { UserSearch } from './UserSearch';

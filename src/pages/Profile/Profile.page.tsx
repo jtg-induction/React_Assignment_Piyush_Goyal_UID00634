@@ -1,17 +1,28 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Box } from '@mui/material';
 
 import { UserInfoCard } from '@components';
-import { UserConnectionsContainer } from '@containers';
+import { UserConnections } from '@containers';
 import type { ConnectionType } from '@services';
 import { useAppSelector } from '@store';
 
-export const ProfilePage = () => {
-    const user = useAppSelector((state) => state.auth.user);
+import type { ProfilePageProps } from './Profile.type';
+
+export const ProfilePage = ({
+    user: userProp,
+    showFollowButton = false,
+    onFollow,
+}: ProfilePageProps) => {
+    const authUser = useAppSelector((state) => state.auth.user);
+    const user = userProp ?? authUser;
     const [connectionType, setConnectionType] = useState<ConnectionType | null>(
         null,
     );
+
+    useEffect(() => {
+        setConnectionType(null);
+    }, [user?.login]);
 
     if (!user) {
         return null;
@@ -24,10 +35,15 @@ export const ProfilePage = () => {
             alignItems="center"
             minHeight="75vh"
         >
-            <UserInfoCard user={user} onStatClick={setConnectionType} />
+            <UserInfoCard
+                user={user}
+                showFollowButton={showFollowButton}
+                onFollow={onFollow}
+                onStatClick={setConnectionType}
+            />
 
             {connectionType && (
-                <UserConnectionsContainer
+                <UserConnections
                     open
                     onClose={() => setConnectionType(null)}
                     username={user.login}

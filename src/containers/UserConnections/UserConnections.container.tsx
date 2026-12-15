@@ -12,7 +12,7 @@ import type { UserConnectionsContainerProps } from './UserConnections.type';
 
 const PAGE_SIZE = 30;
 
-export const UserConnectionsContainer = ({
+export const UserConnections = ({
     open,
     onClose,
     username,

@@ -1,5 +1,3 @@
-import type { KeyboardEvent } from 'react';
-
 import {
     Email,
     Language,
@@ -16,9 +14,7 @@ import type { ConnectionType } from '@services';
 
 import {
     BannerHeader,
-    ExternalLink,
     FollowButton,
-    HandleText,
     ProfileAvatar,
     ProfileCard,
     StatIconBox,
@@ -29,40 +25,31 @@ import type { UserInfoCardProps } from './UserInfoCard.type';
 const formatUrl = (url: string) =>
     /^https?:\/\//i.test(url) ? url : `https://${url}`;
 
-/**
- * Displays a GitHub user's profile banner, follower/following counts, bio,
- * and contact links.
- */
 export const UserInfoCard = ({
     user,
     showFollowButton = false,
     onFollow,
     onStatClick,
 }: UserInfoCardProps) => {
-    const stats = [
+    const stats: {
+        label: string;
+        type: ConnectionType;
+        value: number;
+        Icon: typeof People;
+    }[] = [
         {
             label: 'Followers',
-            type: 'followers' as const,
+            type: 'followers',
             value: user.followers,
             Icon: People,
         },
         {
             label: 'Following',
-            type: 'following' as const,
+            type: 'following',
             value: user.following,
             Icon: PersonOutline,
         },
     ];
-
-    const handleStatKeyDown = (
-        e: KeyboardEvent<HTMLDivElement>,
-        type: ConnectionType,
-    ) => {
-        if (onStatClick && (e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault();
-            onStatClick(type);
-        }
-    };
 
     return (
         <ProfileCard>
@@ -77,7 +64,13 @@ export const UserInfoCard = ({
                         <Typography variant="h2">
                             {user.name ?? user.login}
                         </Typography>
-                        <HandleText variant="h3">@{user.login}</HandleText>
+                        <Typography
+                            variant="h3"
+                            mt={0.5}
+                            sx={{ opacity: 0.95 }}
+                        >
+                            @{user.login}
+                        </Typography>
                     </Box>
                 </Stack>
 
@@ -107,22 +100,8 @@ export const UserInfoCard = ({
                     {stats.map(({ label, type, value, Icon }) => (
                         <StatTile
                             key={label}
-                            direction="row"
-                            spacing={2}
-                            alignItems="center"
-                            clickable={Boolean(onStatClick)}
-                            role={onStatClick ? 'button' : undefined}
-                            tabIndex={onStatClick ? 0 : undefined}
-                            onClick={
-                                onStatClick
-                                    ? () => onStatClick(type)
-                                    : undefined
-                            }
-                            onKeyDown={
-                                onStatClick
-                                    ? (e) => handleStatKeyDown(e, type)
-                                    : undefined
-                            }
+                            disabled={!onStatClick}
+                            onClick={() => onStatClick?.(type)}
                         >
                             <StatIconBox>
                                 <Icon />
@@ -168,16 +147,19 @@ export const UserInfoCard = ({
                             alignItems="center"
                         >
                             <LinkIcon fontSize="small" color="action" />
-                            <ExternalLink
+                            <Link
                                 href={user.html_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 variant="body2"
                                 underline="hover"
+                                display="inline-flex"
+                                alignItems="center"
+                                gap={0.5}
                             >
                                 {user.html_url.replace(/^https?:\/\//, '')}
                                 <OpenInNew fontSize="inherit" />
-                            </ExternalLink>
+                            </Link>
                         </Stack>
 
                         {user.email && (
@@ -207,16 +189,19 @@ export const UserInfoCard = ({
                                 <Typography variant="body2" fontWeight={600}>
                                     Blog
                                 </Typography>
-                                <ExternalLink
+                                <Link
                                     href={formatUrl(user.blog)}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     variant="body2"
                                     underline="hover"
+                                    display="inline-flex"
+                                    alignItems="center"
+                                    gap={0.5}
                                 >
                                     {user.blog}
                                     <OpenInNew fontSize="inherit" />
-                                </ExternalLink>
+                                </Link>
                             </Stack>
                         )}
                     </Stack>

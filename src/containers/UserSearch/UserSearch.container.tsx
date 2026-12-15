@@ -12,7 +12,7 @@ import { useAppSelector } from '@store';
 
 const PAGE_SIZE = 30;
 
-export const UserSearchContainer = () => {
+export const UserSearch = () => {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const urlUser = searchParams.get('user')?.trim() ?? '';

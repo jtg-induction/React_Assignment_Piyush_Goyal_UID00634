@@ -16,7 +16,8 @@ export const StyledDialogTitle = styled(DialogTitle)({
 /** Scrollable dialog body holding the infinite-scroll connections list. */
 export const StyledDialogContent = styled(DialogContent)(({ theme }) => ({
     padding: 0,
-    minHeight: theme.typography.pxToRem(512),
+    height: theme.typography.pxToRem(400),
+    maxHeight: '60vh',
 }));
 
 /** Clickable row item for a follower or following account. */

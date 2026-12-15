@@ -4,7 +4,7 @@ import { GitHub } from '@mui/icons-material';
 import { Button, Container, Stack, Typography } from '@mui/material';
 
 import { ROUTES } from '@constants';
-import { UserSearchContainer } from '@containers';
+import { UserSearch } from '@containers';
 import { logout, useAppDispatch, useAppSelector } from '@store';
 
 import {
@@ -44,7 +44,7 @@ export const Header = () => {
                                 GitHub Explorer
                             </Typography>
                         </LogoLink>
-                        <UserSearchContainer />
+                        <UserSearch />
                     </Stack>
 
                     <Stack direction="row" spacing={1} alignItems="center">

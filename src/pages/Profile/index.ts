@@ -1,2 +1,2 @@
 export { ProfilePage } from './Profile.page';
-export { UserSearchPage } from './UserSearch.page';
+export type { ProfilePageProps } from './Profile.type';
