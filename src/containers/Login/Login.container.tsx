@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
+import { type FormEvent, useState } from 'react';
 
-import type { FormEvent } from 'react';
 import { Navigate } from 'react-router-dom';
 
 import { GitHub } from '@mui/icons-material';
@@ -12,12 +11,7 @@ import {
     VisibilityToggle,
 } from '@components';
 import { ROUTES } from '@constants';
-import {
-    clearAuthError,
-    loginUser,
-    useAppDispatch,
-    useAppSelector,
-} from '@store';
+import { loginUser, useAppDispatch, useAppSelector } from '@store';
 
 import {
     type LoginValues,
@@ -25,13 +19,9 @@ import {
     type ValidationErrors,
 } from './Login.util';
 
-/**
- * Container managing login state, validation, authentication dispatch,
- * and post-login redirection.
- */
-export const LoginContainer = () => {
+export const LoginForm = () => {
     const dispatch = useAppDispatch();
-    const { user, loading, error } = useAppSelector((state) => state.auth);
+    const { user, loading } = useAppSelector((state) => state.auth);
 
     const [values, setValues] = useState<LoginValues>({
         username: '',
@@ -39,13 +29,6 @@ export const LoginContainer = () => {
     });
     const [showToken, setShowToken] = useState(false);
     const [errors, setErrors] = useState<ValidationErrors>({});
-
-    useEffect(
-        () => () => {
-            dispatch(clearAuthError());
-        },
-        [dispatch],
-    );
 
     if (user) {
         return <Navigate to={ROUTES.PROFILE} replace />;
@@ -55,9 +38,6 @@ export const LoginContainer = () => {
         setValues((prev) => ({ ...prev, [field]: value }));
         if (errors[field]) {
             setErrors((prev) => ({ ...prev, [field]: undefined }));
-        }
-        if (error) {
-            dispatch(clearAuthError());
         }
     };
 
@@ -119,7 +99,6 @@ export const LoginContainer = () => {
                             submitLabel="Sign in"
                             loadingLabel="Signing in..."
                             loading={loading}
-                            error={error}
                             onSubmit={handleSubmit}
                         />
                     </Box>

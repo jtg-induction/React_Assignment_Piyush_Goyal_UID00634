@@ -25,7 +25,6 @@ const defaultProps: AuthFormProps = {
         },
     ],
     loading: false,
-    error: null,
     onSubmit: vi.fn<AuthFormProps['onSubmit']>((e) => e.preventDefault()),
 };
 
@@ -74,14 +73,22 @@ describe('AuthForm', () => {
         expect(onPasswordChange).toHaveBeenCalledWith('secret');
     });
 
-    it('displays error alert and disables controls when loading', () => {
+    it('renders field validation errors and disables controls when loading', () => {
         renderAuthForm({
             loading: true,
             loadingLabel: 'Submitting...',
-            error: 'Invalid credentials',
+            fields: [
+                {
+                    id: 'username',
+                    label: 'Username',
+                    value: '',
+                    error: 'Username is required',
+                    onChange: vi.fn(),
+                },
+            ],
         });
 
-        expect(screen.getByText('Invalid credentials')).toBeInTheDocument();
+        expect(screen.getByText('Username is required')).toBeInTheDocument();
         expect(screen.getByLabelText(/username/i)).toBeDisabled();
         expect(
             screen.getByRole('button', { name: /submitting/i }),

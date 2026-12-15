@@ -11,7 +11,6 @@ type AuthState = {
     user: GitHubUser | null;
     token: string | null;
     loading: boolean;
-    error: string | null;
 };
 
 const getInitialState = (): AuthState => {
@@ -20,13 +19,9 @@ const getInitialState = (): AuthState => {
         user: savedAuth?.user ?? null,
         token: savedAuth?.token ?? null,
         loading: false,
-        error: null,
     };
 };
 
-/**
- * Authenticates the user with a GitHub username and Personal Access Token.
- */
 export const loginUser = createAsyncThunk<
     AuthSession,
     { username: string; token: string },
@@ -41,43 +36,32 @@ export const loginUser = createAsyncThunk<
     }
 });
 
-/**
- * Redux slice managing authentication state, user session, and login errors.
- */
 const authSlice = createSlice({
     name: 'auth',
     initialState: getInitialState,
     reducers: {
-        /** Resets the current authentication error message. */
-        clearAuthError: (state) => {
-            state.error = null;
-        },
-        /** Clears the user session from Redux state. */
         logout: (state) => {
             state.user = null;
             state.token = null;
-            state.error = null;
         },
     },
     extraReducers: (builder) => {
         builder
             .addCase(loginUser.pending, (state) => {
                 state.loading = true;
-                state.error = null;
             })
             .addCase(loginUser.fulfilled, (state, action) => {
                 state.loading = false;
                 state.user = action.payload.user;
                 state.token = action.payload.token;
             })
-            .addCase(loginUser.rejected, (state, action) => {
+            .addCase(loginUser.rejected, (state) => {
                 state.loading = false;
-                state.error = action.payload ?? 'Login failed';
             });
     },
 });
 
-export const { clearAuthError, logout } = authSlice.actions;
+export const { logout } = authSlice.actions;
 export const authReducer = authSlice.reducer;
 
 export const authListenerMiddleware = createListenerMiddleware();

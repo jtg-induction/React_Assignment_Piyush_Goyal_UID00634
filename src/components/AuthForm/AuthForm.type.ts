@@ -1,11 +1,12 @@
-import type { FormEvent, HTMLInputTypeAttribute, ReactNode } from 'react';
+import type { FormEvent, ReactNode } from 'react';
 
-export type AuthFormFieldConfig = {
+import type { TextFieldProps } from '@mui/material';
+
+export type AuthFormFieldConfig = Pick<
+    TextFieldProps,
+    'label' | 'type' | 'placeholder' | 'autoComplete'
+> & {
     id: string;
-    label: string;
-    type?: HTMLInputTypeAttribute;
-    placeholder?: string;
-    autoComplete?: string;
     value: string;
     error?: string;
     onChange: (value: string) => void;
@@ -17,6 +18,5 @@ export type AuthFormProps = {
     submitLabel?: string;
     loadingLabel?: string;
     loading?: boolean;
-    error?: string | null;
     onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 };

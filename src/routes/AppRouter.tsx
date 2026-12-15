@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
 import { ROUTES } from '@constants';
-import { LoginContainer } from '@containers';
+import { LoginForm } from '@containers';
 import { AppLayout } from '@layouts';
 import { NotFoundPage, ProfilePage, SuggestionsPage } from '@pages';
 
@@ -14,7 +14,7 @@ export const AppRouter = () => (
     <BrowserRouter>
         <Routes>
             <Route element={<AppLayout />}>
-                <Route path={ROUTES.LOGIN} element={<LoginContainer />} />
+                <Route path={ROUTES.LOGIN} element={<LoginForm />} />
                 <Route element={<ProtectedRoute />}>
                     <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
                     <Route

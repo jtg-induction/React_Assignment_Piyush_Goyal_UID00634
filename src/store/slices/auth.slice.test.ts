@@ -30,7 +30,6 @@ describe('authSlice', () => {
             user: null,
             token: null,
             loading: false,
-            error: null,
         });
     });
 
@@ -44,7 +43,6 @@ describe('authSlice', () => {
         );
 
         expect(store.getState().auth.loading).toBe(true);
-        expect(store.getState().auth.error).toBeNull();
 
         await promise;
 
@@ -52,7 +50,6 @@ describe('authSlice', () => {
             user: mockUser,
             token: 'ghp_valid_token',
             loading: false,
-            error: null,
         });
         expect(saveAuthSpy).toHaveBeenCalledWith({
             user: mockUser,
@@ -60,7 +57,7 @@ describe('authSlice', () => {
         });
     });
 
-    it('handles loginUser.rejected', async () => {
+    it('handles loginUser.rejected and opens error snackbar', async () => {
         vi.spyOn(services, 'loginWithPat').mockRejectedValue(
             new Error('Invalid Personal Access Token'),
         );
@@ -74,7 +71,11 @@ describe('authSlice', () => {
             user: null,
             token: null,
             loading: false,
-            error: 'Invalid Personal Access Token',
+        });
+        expect(store.getState().ui.snackbar).toEqual({
+            open: true,
+            message: 'Invalid Personal Access Token',
+            severity: 'error',
         });
     });
 
@@ -85,7 +86,6 @@ describe('authSlice', () => {
                 user: mockUser,
                 token: 'ghp_valid_token',
                 loading: false,
-                error: null,
             },
         });
 
@@ -95,7 +95,6 @@ describe('authSlice', () => {
             user: null,
             token: null,
             loading: false,
-            error: null,
         });
         expect(clearAuthSpy).toHaveBeenCalledTimes(1);
     });

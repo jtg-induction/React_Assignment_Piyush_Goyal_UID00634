@@ -1,4 +1,4 @@
-import { Alert, Box, Button, Stack, TextField } from '@mui/material';
+import { Box, Button, Stack, TextField } from '@mui/material';
 
 import type { AuthFormProps } from './AuthForm.type';
 
@@ -10,38 +10,30 @@ export const AuthForm = ({
     submitLabel = 'Submit',
     loadingLabel = 'Submitting...',
     loading = false,
-    error,
     onSubmit,
 }: AuthFormProps) => (
     <Box component="form" onSubmit={onSubmit} noValidate>
         <Stack spacing={4}>
-            {fields.map((field) => (
+            {fields.map(({ error, onChange, endAdornment, ...fieldProps }) => (
                 <TextField
-                    key={field.id}
-                    id={field.id}
-                    label={field.label}
-                    type={field.type ?? 'text'}
-                    placeholder={field.placeholder}
-                    autoComplete={field.autoComplete}
+                    key={fieldProps.id}
                     fullWidth
                     disabled={loading}
-                    value={field.value}
-                    onChange={(e) => field.onChange(e.target.value)}
-                    error={Boolean(field.error)}
-                    helperText={field.error}
+                    onChange={(e) => onChange(e.target.value)}
+                    error={Boolean(error)}
+                    helperText={error}
                     slotProps={
-                        field.endAdornment
+                        endAdornment
                             ? {
                                   input: {
-                                      endAdornment: field.endAdornment,
+                                      endAdornment,
                                   },
                               }
                             : undefined
                     }
+                    {...fieldProps}
                 />
             ))}
-
-            {error && <Alert severity="error">{error}</Alert>}
 
             <Button
                 type="submit"
