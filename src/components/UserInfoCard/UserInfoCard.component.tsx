@@ -28,6 +28,7 @@ const formatUrl = (url: string) =>
 export const UserInfoCard = ({
     user,
     showFollowButton = false,
+    followLoading = false,
     onFollow,
     onStatClick,
 }: UserInfoCardProps) => {
@@ -64,11 +65,7 @@ export const UserInfoCard = ({
                         <Typography variant="h2">
                             {user.name ?? user.login}
                         </Typography>
-                        <Typography
-                            variant="h3"
-                            mt={0.5}
-                            sx={{ opacity: 0.95 }}
-                        >
+                        <Typography variant="h3" mt={0.5}>
                             @{user.login}
                         </Typography>
                     </Box>
@@ -78,9 +75,10 @@ export const UserInfoCard = ({
                     <FollowButton
                         variant="contained"
                         startIcon={<PersonAddAlt1 />}
+                        disabled={followLoading}
                         onClick={onFollow}
                     >
-                        Follow
+                        {followLoading ? 'Following...' : 'Follow'}
                     </FollowButton>
                 )}
             </BannerHeader>

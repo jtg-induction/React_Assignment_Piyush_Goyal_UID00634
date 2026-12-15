@@ -75,9 +75,13 @@ export const authReducer = authSlice.reducer;
 export const authListenerMiddleware = createListenerMiddleware();
 
 authListenerMiddleware.startListening({
-    actionCreator: loginUser.fulfilled,
-    effect: (action) => {
-        saveAuth(action.payload);
+    actionCreator: followGitHubUser.fulfilled,
+    effect: (_action, listenerApi) => {
+        const { user, token } = (listenerApi.getState() as { auth: AuthState })
+            .auth;
+        if (user && token) {
+            saveAuth({ user, token });
+        }
     },
 });
 

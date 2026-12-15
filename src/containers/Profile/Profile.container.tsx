@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { Box } from '@mui/material';
 
@@ -7,29 +7,25 @@ import { UserConnections } from '@containers';
 import type { ConnectionType } from '@services';
 import { useAppSelector } from '@store';
 
-import type { ProfilePageProps } from './Profile.type';
+import type { ProfileContainerProps } from './Profile.type';
 
-export const ProfilePage = ({
+export const Profile = ({
     user: userProp,
     showFollowButton = false,
+    followLoading = false,
     onFollow,
-}: ProfilePageProps) => {
+}: ProfileContainerProps) => {
     const authUser = useAppSelector((state) => state.auth.user);
     const user = userProp ?? authUser;
     const [connectionType, setConnectionType] = useState<ConnectionType | null>(
         null,
     );
 
-    useEffect(() => {
-        setConnectionType(null);
-    }, [user?.login]);
-
-    if (!user) {
-        return null;
-    }
+    if (!user) return null;
 
     return (
         <Box
+            key={user.login}
             display="flex"
             justifyContent="center"
             alignItems="center"
@@ -38,6 +34,7 @@ export const ProfilePage = ({
             <UserInfoCard
                 user={user}
                 showFollowButton={showFollowButton}
+                followLoading={followLoading}
                 onFollow={onFollow}
                 onStatClick={setConnectionType}
             />

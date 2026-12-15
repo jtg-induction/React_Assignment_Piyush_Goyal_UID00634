@@ -1,7 +1,8 @@
 import type { GitHubUser } from '@app-types';
 
-export type ProfilePageProps = {
+export type ProfileContainerProps = {
     user?: GitHubUser;
     showFollowButton?: boolean;
+    followLoading?: boolean;
     onFollow?: () => void;
 };

@@ -5,7 +5,6 @@ export type UserSearchBoxProps = {
     inputValue: string;
     options: GitHubUserSummary[];
     loading: boolean;
-    error: string | null;
     onInputChange: (value: string) => void;
     onSelectUser: (login: string) => void;
     onLoadMore: () => void;

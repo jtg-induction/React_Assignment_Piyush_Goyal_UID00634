@@ -4,7 +4,6 @@ import InfiniteScroll from 'react-infinite-scroll-component';
 
 import { Close } from '@mui/icons-material';
 import {
-    Alert,
     Avatar,
     Box,
     CircularProgress,
@@ -31,7 +30,6 @@ export const UserConnectionsDialog = ({
     totalCount,
     users,
     loading,
-    error,
     hasMore,
     onLoadMore,
     onUserSelect,
@@ -57,13 +55,7 @@ export const UserConnectionsDialog = ({
             </StyledDialogTitle>
 
             <StyledDialogContent id={scrollContainerId} dividers>
-                {error && (
-                    <Box p={3}>
-                        <Alert severity="error">{error}</Alert>
-                    </Box>
-                )}
-
-                {!error && !loading && users.length === 0 && (
+                {!loading && users.length === 0 && (
                     <Box p={4} textAlign="center">
                         <Typography variant="body2" color="text.secondary">
                             No {type} found.

@@ -8,7 +8,6 @@ export type UserConnectionsDialogProps = {
     totalCount: number;
     users: GitHubUserSummary[];
     loading: boolean;
-    error: string | null;
     hasMore: boolean;
     onLoadMore: () => void;
     onUserSelect: (username: string) => void;

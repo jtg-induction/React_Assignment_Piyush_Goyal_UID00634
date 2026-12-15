@@ -17,7 +17,6 @@ export const UserSearchBox = ({
     inputValue,
     options,
     loading,
-    error,
     onInputChange,
     onSelectUser,
     onLoadMore,
@@ -37,7 +36,7 @@ export const UserSearchBox = ({
             loading={loading}
             inputValue={inputValue}
             filterOptions={(x) => x}
-            noOptionsText={error ?? 'No users found.'}
+            noOptionsText="No users found."
             getOptionLabel={(option) =>
                 typeof option === 'string' ? option : option.login
             }

@@ -2,9 +2,9 @@ import { useEffect } from 'react';
 
 import { useSearchParams } from 'react-router-dom';
 
-import { Alert, Box, CircularProgress, Typography } from '@mui/material';
+import { Box, CircularProgress, Typography } from '@mui/material';
 
-import { ProfilePage } from '@pages';
+import { Profile } from '@containers';
 import {
     clearSearchedUser,
     followGitHubUser,
@@ -13,13 +13,13 @@ import {
     useAppSelector,
 } from '@store';
 
-export const UserSearchPage = () => {
+export const UserSearchResults = () => {
     const [searchParams] = useSearchParams();
     const username = searchParams.get('user')?.trim() ?? '';
 
     const dispatch = useAppDispatch();
     const currentUser = useAppSelector((state) => state.auth.user);
-    const { searchedUser, loading, error } = useAppSelector(
+    const { searchedUser, loading, followLoading } = useAppSelector(
         (state) => state.user,
     );
 
@@ -43,11 +43,12 @@ export const UserSearchPage = () => {
         void dispatch(followGitHubUser(searchedUser.login));
     };
 
-    if (username && !loading && !error && searchedUser) {
+    if (username && !loading && searchedUser) {
         return (
-            <ProfilePage
+            <Profile
                 user={searchedUser}
                 showFollowButton={showFollowButton}
+                followLoading={followLoading}
                 onFollow={handleFollow}
             />
         );
@@ -67,10 +68,6 @@ export const UserSearchPage = () => {
             )}
 
             {username && loading && <CircularProgress />}
-
-            {username && !loading && error && (
-                <Alert severity="error">{error}</Alert>
-            )}
         </Box>
     );
 };

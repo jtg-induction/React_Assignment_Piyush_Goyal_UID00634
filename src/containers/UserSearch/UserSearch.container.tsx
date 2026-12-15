@@ -8,11 +8,12 @@ import type { GitHubUserSummary } from '@app-types';
 import { UserSearchBox } from '@components';
 import { ROUTES } from '@constants';
 import { searchGitHubUsers } from '@services';
-import { useAppSelector } from '@store';
+import { showSnackbar, useAppDispatch, useAppSelector } from '@store';
 
 const PAGE_SIZE = 30;
 
 export const UserSearch = () => {
+    const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const urlUser = searchParams.get('user')?.trim() ?? '';
@@ -24,7 +25,6 @@ export const UserSearch = () => {
     const [page, setPage] = useState(1);
     const [hasMore, setHasMore] = useState(false);
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
 
     const isSearching = Boolean(debouncedQuery && debouncedQuery !== urlUser);
 
@@ -43,6 +43,7 @@ export const UserSearch = () => {
         updateDebouncedQuery.clear();
         setInputValue(urlUser);
         setDebouncedQuery(urlUser);
+        setPage(1);
     }, [urlUser, updateDebouncedQuery]);
 
     useEffect(() => {
@@ -50,13 +51,11 @@ export const UserSearch = () => {
             setOptions([]);
             setHasMore(false);
             setLoading(false);
-            setError(null);
             return;
         }
 
         const controller = new AbortController();
         setLoading(true);
-        setError(null);
 
         searchGitHubUsers(debouncedQuery, page, token, controller.signal)
             .then(({ items, total_count }) => {
@@ -73,16 +72,20 @@ export const UserSearch = () => {
                 if (err instanceof DOMException && err.name === 'AbortError') {
                     return;
                 }
-                setError(
-                    err instanceof Error
-                        ? err.message
-                        : 'Failed to search GitHub users.',
+                dispatch(
+                    showSnackbar({
+                        message:
+                            err instanceof Error
+                                ? err.message
+                                : 'Failed to search GitHub users.',
+                        severity: 'error',
+                    }),
                 );
                 setLoading(false);
             });
 
         return () => controller.abort();
-    }, [debouncedQuery, isSearching, page, token]);
+    }, [debouncedQuery, dispatch, isSearching, page, token]);
 
     const handleInputChange = (value: string) => {
         setInputValue(value);
@@ -108,7 +111,6 @@ export const UserSearch = () => {
             inputValue={inputValue}
             options={options}
             loading={loading}
-            error={error}
             onInputChange={handleInputChange}
             onSelectUser={handleSelectUser}
             onLoadMore={handleLoadMore}

@@ -6,7 +6,7 @@ import type { GitHubUserSummary } from '@app-types';
 import { UserConnectionsDialog } from '@components';
 import { ROUTES } from '@constants';
 import { fetchUserConnections } from '@services';
-import { useAppSelector } from '@store';
+import { showSnackbar, useAppDispatch, useAppSelector } from '@store';
 
 import type { UserConnectionsContainerProps } from './UserConnections.type';
 
@@ -19,6 +19,7 @@ export const UserConnections = ({
     type,
     totalCount,
 }: UserConnectionsContainerProps) => {
+    const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const token = useAppSelector((state) => state.auth.token);
 
@@ -26,14 +27,12 @@ export const UserConnections = ({
     const [page, setPage] = useState(1);
     const [hasMorePages, setHasMorePages] = useState(true);
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
+        if (!open) return;
         setUsers([]);
         setPage(1);
         setHasMorePages(true);
-        setLoading(false);
-        setError(null);
     }, [open, username, type]);
 
     useEffect(() => {
@@ -41,7 +40,6 @@ export const UserConnections = ({
 
         const controller = new AbortController();
         setLoading(true);
-        setError(null);
 
         fetchUserConnections(username, type, page, token, controller.signal)
             .then((data) => {
@@ -53,16 +51,20 @@ export const UserConnections = ({
                 if (err instanceof DOMException && err.name === 'AbortError') {
                     return;
                 }
-                setError(
-                    err instanceof Error
-                        ? err.message
-                        : `Failed to load ${type}.`,
+                dispatch(
+                    showSnackbar({
+                        message:
+                            err instanceof Error
+                                ? err.message
+                                : `Failed to load ${type}.`,
+                        severity: 'error',
+                    }),
                 );
                 setLoading(false);
             });
 
         return () => controller.abort();
-    }, [open, username, type, page, token]);
+    }, [dispatch, open, username, type, page, token]);
 
     const hasMore = hasMorePages && users.length < totalCount;
 
@@ -85,7 +87,6 @@ export const UserConnections = ({
             totalCount={totalCount}
             users={users}
             loading={loading}
-            error={error}
             hasMore={hasMore}
             onLoadMore={handleLoadMore}
             onUserSelect={handleUserSelect}

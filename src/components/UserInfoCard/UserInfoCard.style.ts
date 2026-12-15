@@ -15,6 +15,9 @@ export const BannerHeader = styled(Box)(({ theme }) => ({
     justifyContent: 'space-between',
     flexWrap: 'wrap',
     gap: theme.spacing(3),
+    '& .MuiTypography-h3': {
+        opacity: 0.95,
+    },
     [theme.breakpoints.up('sm')]: {
         padding: theme.spacing(5, 6),
     },
@@ -32,6 +35,11 @@ export const FollowButton = styled(Button)(({ theme }) => ({
     color: theme.palette.primary.main,
     '&:hover': {
         backgroundColor: theme.palette.secondary.light,
+    },
+    '&.Mui-disabled': {
+        backgroundColor: theme.palette.common.white,
+        color: theme.palette.primary.main,
+        opacity: 0.7,
     },
 }));
 
