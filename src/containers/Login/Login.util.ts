@@ -1,20 +1,17 @@
-/** Field-level validation error messages for the login form. */
-export type ValidationErrors = {
-    username?: string;
-    token?: string;
+export type LoginValues = {
+    username: string;
+    token: string;
 };
+
+export type ValidationErrors = Partial<Record<keyof LoginValues, string>>;
 
 /**
  * Validates the GitHub username and Personal Access Token inputs before submission.
- *
- * @param username - Raw username input value.
- * @param token - Raw Personal Access Token input value.
- * @returns An object containing error messages for any invalid fields.
  */
-export const validateLogin = (
-    username: string,
-    token: string,
-): ValidationErrors => {
+export const validateLogin = ({
+    username,
+    token,
+}: LoginValues): ValidationErrors => {
     const errors: ValidationErrors = {};
     const trimmedUser = username.trim();
     const trimmedToken = token.trim();

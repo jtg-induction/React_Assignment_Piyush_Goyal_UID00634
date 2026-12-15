@@ -22,6 +22,7 @@ const mockUser: GitHubUser = {
 describe('authSlice', () => {
     beforeEach(() => {
         vi.restoreAllMocks();
+        utils.clearAuth();
     });
 
     it('returns the initial state', () => {

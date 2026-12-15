@@ -51,16 +51,15 @@ export const components: Components<Theme> = {
         },
         styleOverrides: {
             root: ({ theme }) => ({
-                borderRadius: theme.typography.pxToRem(8),
-                padding: `${theme.typography.pxToRem(8)} ${theme.typography.pxToRem(18)}`,
+                borderRadius: theme.typography.pxToRem(6),
             }),
         },
     },
     MuiOutlinedInput: {
         styleOverrides: {
             root: ({ theme }) => ({
-                borderRadius: theme.typography.pxToRem(10),
-                backgroundColor: COLORS.BACKGROUND.PAPER,
+                borderRadius: theme.typography.pxToRem(6),
+                backgroundColor: COLORS.BACKGROUND.DEFAULT,
 
                 [`& .${outlinedInputClasses.notchedOutline}`]: {
                     borderColor: COLORS.BORDER.INPUT,

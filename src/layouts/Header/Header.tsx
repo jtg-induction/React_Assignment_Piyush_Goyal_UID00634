@@ -1,7 +1,13 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 
 import { GitHub, Search } from '@mui/icons-material';
-import { Container, InputAdornment, Stack, Typography } from '@mui/material';
+import {
+    Button,
+    Container,
+    InputAdornment,
+    Stack,
+    Typography,
+} from '@mui/material';
 
 import { ROUTES } from '@constants';
 import { logout, useAppDispatch, useAppSelector } from '@store';
@@ -39,16 +45,8 @@ export const Header = () => {
                 <StyledToolbar disableGutters>
                     <Stack direction="row" spacing={4} alignItems="center">
                         <LogoLink to={ROUTES.ROOT}>
-                            <GitHub
-                                sx={(theme) => ({
-                                    fontSize: theme.typography.pxToRem(26),
-                                })}
-                            />
-                            <Typography
-                                variant="h6"
-                                component="span"
-                                fontWeight={700}
-                            >
+                            <GitHub />
+                            <Typography variant="h3" component="span">
                                 GitHub Explorer
                             </Typography>
                         </LogoLink>
@@ -88,9 +86,13 @@ export const Header = () => {
                                 </NavButton>
                             </>
                         ) : (
-                            <NavButton component={NavLink} to={ROUTES.LOGIN}>
+                            <Button
+                                variant="contained"
+                                component={NavLink}
+                                to={ROUTES.LOGIN}
+                            >
                                 Login
-                            </NavButton>
+                            </Button>
                         )}
                     </Stack>
                 </StyledToolbar>

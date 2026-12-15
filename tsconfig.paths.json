@@ -5,6 +5,7 @@
             "@app-types": ["types/index"],
             "@assets/*": ["assets/*"],
             "@constants": ["constants/index"],
+            "@containers": ["containers/index"],
             "@provider": ["provider/index"],
             "@components": ["components/index"],
             "@pages": ["pages/index"],

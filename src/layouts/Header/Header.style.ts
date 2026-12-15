@@ -15,8 +15,10 @@ import {
 import type { NavButtonLinkProps } from './Header.type';
 
 export const StyledAppBar = styled(AppBar)(({ theme }) => ({
-    backgroundColor: theme.palette.grey[900],
-    color: theme.palette.common.white,
+    backgroundColor: theme.palette.background.paper,
+    color: theme.palette.text.primary,
+    borderBottom: `1px solid ${theme.palette.divider}`,
+    boxShadow: 'none',
 }));
 
 export const StyledToolbar = styled(Toolbar)(({ theme }) => ({
@@ -36,26 +38,27 @@ export const LogoLink = styled(NavLink)(({ theme }) => ({
 export const SearchField = styled(TextField)(({ theme }) => ({
     width: theme.typography.pxToRem(260),
     [`& .${outlinedInputClasses.root}`]: {
-        backgroundColor: theme.palette.grey[800],
-        color: theme.palette.common.white,
+        backgroundColor: theme.palette.background.default,
+        color: theme.palette.text.primary,
     },
     [`& .${outlinedInputClasses.notchedOutline}`]: {
-        borderColor: theme.palette.grey[700],
+        borderColor: theme.palette.divider,
     },
     [`& .${inputAdornmentClasses.root} .${svgIconClasses.root}`]: {
-        color: theme.palette.grey[400],
+        color: theme.palette.text.secondary,
     },
 }));
 
 export const NavButton = styled(Button)<ButtonProps & NavButtonLinkProps>(
     ({ theme }) => ({
-        color: theme.palette.grey[400],
+        color: theme.palette.text.secondary,
         '&:hover': {
-            color: theme.palette.common.white,
+            color: theme.palette.text.primary,
+            backgroundColor: theme.palette.action.hover,
         },
         '&.active': {
-            color: theme.palette.common.white,
-            backgroundColor: theme.palette.grey[800],
+            color: theme.palette.text.primary,
+            fontWeight: 600,
         },
     }),
 );

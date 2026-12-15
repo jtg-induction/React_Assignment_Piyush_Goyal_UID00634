@@ -1,8 +1,9 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
 import { ROUTES } from '@constants';
+import { LoginContainer } from '@containers';
 import { AppLayout } from '@layouts';
-import { LoginPage, NotFoundPage, ProfilePage, SuggestionsPage } from '@pages';
+import { NotFoundPage, ProfilePage, SuggestionsPage } from '@pages';
 
 import { ProtectedRoute } from './ProtectedRoute';
 
@@ -13,11 +14,7 @@ export const AppRouter = () => (
     <BrowserRouter>
         <Routes>
             <Route element={<AppLayout />}>
-                <Route
-                    path={ROUTES.ROOT}
-                    element={<Navigate to={ROUTES.LOGIN} replace />}
-                />
-                <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+                <Route path={ROUTES.LOGIN} element={<LoginContainer />} />
                 <Route element={<ProtectedRoute />}>
                     <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
                     <Route

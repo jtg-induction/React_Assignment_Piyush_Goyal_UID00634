@@ -1,6 +1,7 @@
 import type { GitHubUser } from '@app-types';
+import { GITHUB_API_BASE_URL } from '@constants';
 
-const GITHUB_USER_URL = 'https://api.github.com/user';
+const GITHUB_USER_URL = `${GITHUB_API_BASE_URL}/user`;
 
 /**
  * Authenticates a GitHub user via Personal Access Token and verifies that the
