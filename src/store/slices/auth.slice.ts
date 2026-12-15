@@ -7,6 +7,8 @@ import {
 import { loginWithPat } from '@services';
 import { type AuthSession, clearAuth, loadAuth, saveAuth } from '@utils';
 
+import { followGitHubUser } from './user.slice';
+
 type AuthState = {
     user: GitHubUser | null;
     token: string | null;
@@ -57,6 +59,12 @@ const authSlice = createSlice({
             })
             .addCase(loginUser.rejected, (state) => {
                 state.loading = false;
+            })
+            .addCase(followGitHubUser.fulfilled, (state) => {
+                if (state.user && state.token) {
+                    state.user.following += 1;
+                    saveAuth({ user: state.user, token: state.token });
+                }
             });
     },
 });
@@ -67,9 +75,13 @@ export const authReducer = authSlice.reducer;
 export const authListenerMiddleware = createListenerMiddleware();
 
 authListenerMiddleware.startListening({
-    actionCreator: loginUser.fulfilled,
-    effect: (action) => {
-        saveAuth(action.payload);
+    actionCreator: followGitHubUser.fulfilled,
+    effect: (_action, listenerApi) => {
+        const { user, token } = (listenerApi.getState() as { auth: AuthState })
+            .auth;
+        if (user && token) {
+            saveAuth({ user, token });
+        }
     },
 });
 

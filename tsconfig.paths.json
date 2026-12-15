@@ -8,6 +8,7 @@
             "@containers": ["containers/index"],
             "@provider": ["provider/index"],
             "@components": ["components/index"],
+            "@containers": ["containers/index"],
             "@pages": ["pages/index"],
             "@routes": ["routes/index"],
             "@services": ["services/index"],

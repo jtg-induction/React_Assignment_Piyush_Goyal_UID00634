@@ -19,6 +19,10 @@ import {
     type ValidationErrors,
 } from './Login.util';
 
+/**
+ * Container managing login state, validation, authentication dispatch,
+ * and post-login redirection.
+ */
 export const LoginForm = () => {
     const dispatch = useAppDispatch();
     const { user, loading } = useAppSelector((state) => state.auth);
