@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 
 import type { ButtonProps } from '@mui/material';
-import { AppBar, Button, styled, Toolbar } from '@mui/material';
+import { AppBar, Avatar, Button, styled, Toolbar } from '@mui/material';
 
 import type { NavButtonLinkProps } from './Header.type';
 
@@ -39,3 +39,10 @@ export const NavButton = styled(Button)<ButtonProps & NavButtonLinkProps>(
         },
     }),
 );
+
+export const HeaderAvatar = styled(Avatar)(({ theme }) => ({
+    width: theme.typography.pxToRem(36),
+    height: theme.typography.pxToRem(36),
+    fontSize: theme.typography.pxToRem(15),
+    backgroundColor: theme.palette.primary.main,
+}));

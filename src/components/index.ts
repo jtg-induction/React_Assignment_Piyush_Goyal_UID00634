@@ -6,3 +6,4 @@ export type { VisibilityToggleProps } from './VisibilityToggle';
 export { UserInfoCard } from './UserInfoCard';
 export { UserConnectionsDialog } from './UserConnectionsDialog';
 export { UserSearchBox } from './UserSearchBox';
+export { SuggestionsBox } from './SuggestionsBox';

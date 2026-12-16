@@ -1,9 +1,14 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
 import { ROUTES } from '@constants';
-import { LoginForm, Profile, UserSearchResults } from '@containers';
+import {
+    LoginForm,
+    Profile,
+    Suggestions,
+    UserSearchResults,
+} from '@containers';
 import { AppLayout } from '@layouts';
-import { NotFoundPage, SuggestionsPage } from '@pages';
+import { NotFoundPage } from '@pages';
 
 import { ProtectedRoute } from './ProtectedRoute';
 
@@ -17,7 +22,7 @@ export const AppRouter = () => (
                     <Route path={ROUTES.PROFILE} element={<Profile />} />
                     <Route
                         path={ROUTES.SUGGESTIONS}
-                        element={<SuggestionsPage />}
+                        element={<Suggestions />}
                     />
                 </Route>
                 <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />

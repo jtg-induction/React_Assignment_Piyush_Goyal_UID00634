@@ -144,3 +144,25 @@ export const followUser = (username: string, token: string): Promise<void> => {
         },
     );
 };
+
+export const fetchSuggestedUsers = (
+    since: number,
+    token?: string | null,
+    signal?: AbortSignal,
+): Promise<GitHubUserSummary[]> => {
+    const rateLimitMessage =
+        'GitHub API rate limit exceeded. Try again shortly.';
+
+    return requestGitHub<GitHubUserSummary[]>(
+        `${GITHUB_USERS_URL}?since=${since}&per_page=30`,
+        {
+            token,
+            signal,
+            statusMessages: {
+                403: rateLimitMessage,
+                429: rateLimitMessage,
+            },
+            fallbackError: 'Failed to load user suggestions. Please try again.',
+        },
+    );
+};

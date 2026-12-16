@@ -1,34 +1,40 @@
+import { useState } from 'react';
+
 import { NavLink, useNavigate } from 'react-router-dom';
 
 import { GitHub } from '@mui/icons-material';
-import { Button, Container, Stack, Typography } from '@mui/material';
+import {
+    Button,
+    Container,
+    IconButton,
+    Menu,
+    MenuItem,
+    Stack,
+    Typography,
+} from '@mui/material';
 
 import { ROUTES } from '@constants';
 import { UserSearch } from '@containers';
 import { logout, useAppDispatch, useAppSelector } from '@store';
 
 import {
+    HeaderAvatar,
     LogoLink,
     NavButton,
     StyledAppBar,
     StyledToolbar,
 } from './Header.style';
 
-const AUTH_LINKS = [
-    { label: 'Who to Follow', path: ROUTES.SUGGESTIONS },
-    { label: 'My Profile', path: ROUTES.PROFILE },
-];
-
-/**
- * Top application navigation bar displaying the brand logo, user search input,
- * and authentication-aware navigation actions.
- */
 export const Header = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const user = useAppSelector((state) => state.auth.user);
+    const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
+
+    const closeMenu = () => setMenuAnchor(null);
 
     const handleLogout = () => {
+        closeMenu();
         dispatch(logout());
         void navigate(ROUTES.LOGIN, { replace: true });
     };
@@ -47,21 +53,44 @@ export const Header = () => {
                         <UserSearch />
                     </Stack>
 
-                    <Stack direction="row" spacing={1} alignItems="center">
+                    <Stack direction="row" spacing={1.5} alignItems="center">
                         {user ? (
                             <>
-                                {AUTH_LINKS.map((link) => (
-                                    <NavButton
-                                        key={link.path}
-                                        component={NavLink}
-                                        to={link.path}
-                                    >
-                                        {link.label}
-                                    </NavButton>
-                                ))}
-                                <NavButton onClick={handleLogout}>
-                                    Logout
+                                <NavButton
+                                    component={NavLink}
+                                    to={ROUTES.SUGGESTIONS}
+                                >
+                                    Who to Follow
                                 </NavButton>
+
+                                <IconButton
+                                    aria-label="Account menu"
+                                    onClick={(e) =>
+                                        setMenuAnchor(e.currentTarget)
+                                    }
+                                >
+                                    <HeaderAvatar
+                                        src={user.avatar_url}
+                                        alt={user.login}
+                                    />
+                                </IconButton>
+
+                                <Menu
+                                    anchorEl={menuAnchor}
+                                    open={Boolean(menuAnchor)}
+                                    onClose={closeMenu}
+                                >
+                                    <MenuItem
+                                        component={NavLink}
+                                        to={ROUTES.PROFILE}
+                                        onClick={closeMenu}
+                                    >
+                                        My Profile
+                                    </MenuItem>
+                                    <MenuItem onClick={handleLogout}>
+                                        Logout
+                                    </MenuItem>
+                                </Menu>
                             </>
                         ) : (
                             <Button
