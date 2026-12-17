@@ -1,6 +1,5 @@
 import type { GitHubUser } from '@app-types';
-
-const AUTH_KEY = 'github_explorer_auth';
+import { AUTH_STORAGE_KEY } from '@constants';
 
 /** Authenticated user profile and Personal Access Token stored in local storage. */
 export type AuthSession = {
@@ -14,7 +13,7 @@ export type AuthSession = {
  * @param session - Authenticated user profile and token to persist.
  */
 export const saveAuth = (session: AuthSession): void => {
-    localStorage.setItem(AUTH_KEY, JSON.stringify(session));
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
 };
 
 /**
@@ -23,7 +22,7 @@ export const saveAuth = (session: AuthSession): void => {
  * @returns The stored session, or `null` if none exists or the stored data is invalid.
  */
 export const loadAuth = (): AuthSession | null => {
-    const raw = localStorage.getItem(AUTH_KEY);
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
     if (!raw) {
         return null;
     }
@@ -40,5 +39,5 @@ export const loadAuth = (): AuthSession | null => {
  * Removes the persisted authentication session from browser local storage.
  */
 export const clearAuth = (): void => {
-    localStorage.removeItem(AUTH_KEY);
+    localStorage.removeItem(AUTH_STORAGE_KEY);
 };

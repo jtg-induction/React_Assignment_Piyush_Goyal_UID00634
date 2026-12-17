@@ -6,11 +6,10 @@ import { debounce } from '@mui/material/utils';
 
 import type { GitHubUserSummary } from '@app-types';
 import { UserSearchBox } from '@components';
-import { ROUTES } from '@constants';
+import { GITHUB_API_ERRORS, ROUTES } from '@constants';
+import { GITHUB_API_DEFAULTS, SEARCH_CONFIG } from '@constants';
 import { searchGitHubUsers } from '@services';
 import { showSnackbar, useAppDispatch, useAppSelector } from '@store';
-
-const PAGE_SIZE = 30;
 
 export const UserSearch = () => {
     const dispatch = useAppDispatch();
@@ -33,7 +32,7 @@ export const UserSearch = () => {
             debounce((value: string) => {
                 setDebouncedQuery(value.trim());
                 setPage(1);
-            }, 350),
+            }, SEARCH_CONFIG.DEBOUNCE_MS),
         [],
     );
 
@@ -63,8 +62,8 @@ export const UserSearch = () => {
                     page === 1 ? items : [...prev, ...items],
                 );
                 setHasMore(
-                    items.length === PAGE_SIZE &&
-                        page * PAGE_SIZE < total_count,
+                    items.length === GITHUB_API_DEFAULTS.PER_PAGE &&
+                        page * GITHUB_API_DEFAULTS.PER_PAGE < total_count,
                 );
                 setLoading(false);
             })
@@ -77,7 +76,7 @@ export const UserSearch = () => {
                         message:
                             err instanceof Error
                                 ? err.message
-                                : 'Failed to search GitHub users.',
+                                : GITHUB_API_ERRORS.SEARCH_USERS,
                         severity: 'error',
                     }),
                 );

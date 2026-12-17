@@ -9,6 +9,8 @@ import {
     Typography,
 } from '@mui/material';
 
+import { SEARCH_CONFIG } from '@constants';
+
 import { SearchField } from './UserSearchBox.style';
 import type { UserSearchBoxProps } from './UserSearchBox.type';
 
@@ -23,7 +25,10 @@ export const UserSearchBox = ({
 }: UserSearchBoxProps) => {
     const handleListboxScroll = (e: UIEvent<HTMLUListElement>) => {
         const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
-        if (scrollTop + clientHeight >= scrollHeight * 0.8) {
+        if (
+            scrollTop + clientHeight >=
+            scrollHeight * SEARCH_CONFIG.SCROLL_THRESHOLD
+        ) {
             onLoadMore();
         }
     };

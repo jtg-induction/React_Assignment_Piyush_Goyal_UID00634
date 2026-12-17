@@ -1,7 +1,5 @@
 import { type FormEvent, useState } from 'react';
 
-import { Navigate } from 'react-router-dom';
-
 import { GitHub } from '@mui/icons-material';
 import { Box, Card, Container, Stack, Typography } from '@mui/material';
 
@@ -10,7 +8,6 @@ import {
     type AuthFormFieldConfig,
     VisibilityToggle,
 } from '@components';
-import { ROUTES } from '@constants';
 import { loginUser, useAppDispatch, useAppSelector } from '@store';
 
 import {
@@ -25,7 +22,7 @@ import {
  */
 export const LoginForm = () => {
     const dispatch = useAppDispatch();
-    const { user, loading } = useAppSelector((state) => state.auth);
+    const { loading } = useAppSelector((state) => state.auth);
 
     const [values, setValues] = useState<LoginValues>({
         username: '',
@@ -33,10 +30,6 @@ export const LoginForm = () => {
     });
     const [showToken, setShowToken] = useState(false);
     const [errors, setErrors] = useState<ValidationErrors>({});
-
-    if (user) {
-        return <Navigate to={ROUTES.PROFILE} replace />;
-    }
 
     const handleFieldChange = (field: keyof LoginValues, value: string) => {
         setValues((prev) => ({ ...prev, [field]: value }));
@@ -71,7 +64,7 @@ export const LoginForm = () => {
             id: 'token',
             label: 'Personal Access Token',
             type: showToken ? 'text' : 'password',
-            placeholder: 'ghp_xxxxxxxxxxxxxxxxxxxx',
+            placeholder: 'Enter your Personal Access Token',
             autoComplete: 'current-password',
             value: values.token,
             error: errors.token,

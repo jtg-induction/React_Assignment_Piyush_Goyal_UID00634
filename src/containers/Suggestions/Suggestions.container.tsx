@@ -5,10 +5,9 @@ import { Button, Container, Stack, Typography } from '@mui/material';
 
 import type { GitHubUserSummary } from '@app-types';
 import { SuggestionsBox } from '@components';
+import { GITHUB_API_ERRORS, SUGGESTIONS_CONFIG } from '@constants';
 import { fetchSuggestedUsers } from '@services';
 import { showSnackbar, useAppDispatch, useAppSelector } from '@store';
-
-const VISIBLE_COUNT = 3;
 
 export const Suggestions = () => {
     const dispatch = useAppDispatch();
@@ -21,12 +20,12 @@ export const Suggestions = () => {
         setLoading(true);
         try {
             const data = await fetchSuggestedUsers(
-                Math.floor(Math.random() * 1000),
+                Math.floor(Math.random() * SUGGESTIONS_CONFIG.MAX_RANDOM_SINCE),
                 token,
                 signal,
             );
-            setVisible(data.slice(0, VISIBLE_COUNT));
-            setPool(data.slice(VISIBLE_COUNT));
+            setVisible(data.slice(0, SUGGESTIONS_CONFIG.VISIBLE_COUNT));
+            setPool(data.slice(SUGGESTIONS_CONFIG.VISIBLE_COUNT));
             setLoading(false);
         } catch (err: unknown) {
             if (err instanceof DOMException && err.name === 'AbortError') {
@@ -37,7 +36,7 @@ export const Suggestions = () => {
                     message:
                         err instanceof Error
                             ? err.message
-                            : 'Failed to load suggestions.',
+                            : GITHUB_API_ERRORS.FETCH_SUGGESTIONS,
                     severity: 'error',
                 }),
             );
@@ -53,9 +52,9 @@ export const Suggestions = () => {
     }, [token]);
 
     const handleRefresh = () => {
-        if (pool.length >= VISIBLE_COUNT) {
-            setVisible(pool.slice(0, VISIBLE_COUNT));
-            setPool(pool.slice(VISIBLE_COUNT));
+        if (pool.length >= SUGGESTIONS_CONFIG.VISIBLE_COUNT) {
+            setVisible(pool.slice(0, SUGGESTIONS_CONFIG.VISIBLE_COUNT));
+            setPool(pool.slice(SUGGESTIONS_CONFIG.VISIBLE_COUNT));
         } else {
             void loadSuggestions();
         }

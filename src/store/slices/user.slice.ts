@@ -1,4 +1,5 @@
 import type { GitHubUser } from '@app-types';
+import { AUTH_ERRORS, GITHUB_API_ERRORS } from '@constants';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { fetchGitHubUser, followUser } from '@services';
 import type { RootState } from '@store';
@@ -31,7 +32,7 @@ export const searchGitHubUser = createAsyncThunk<
             const message =
                 err instanceof Error
                     ? err.message
-                    : 'Failed to fetch GitHub user';
+                    : GITHUB_API_ERRORS.FETCH_USER;
             dispatch(showSnackbar({ message, severity: 'error' }));
             return rejectWithValue(message);
         }
@@ -47,7 +48,7 @@ export const followGitHubUser = createAsyncThunk<
     async (username, { dispatch, getState, rejectWithValue }) => {
         const token = getState().auth.token;
         if (!token) {
-            const message = 'You must be logged in to follow users.';
+            const message = AUTH_ERRORS.FOLLOW_REQUIRES_AUTH;
             dispatch(showSnackbar({ message, severity: 'error' }));
             return rejectWithValue(message);
         }
@@ -62,7 +63,9 @@ export const followGitHubUser = createAsyncThunk<
             );
         } catch (err) {
             const message =
-                err instanceof Error ? err.message : 'Failed to follow user';
+                err instanceof Error
+                    ? err.message
+                    : GITHUB_API_ERRORS.FOLLOW_USER;
             dispatch(showSnackbar({ message, severity: 'error' }));
             return rejectWithValue(message);
         }
