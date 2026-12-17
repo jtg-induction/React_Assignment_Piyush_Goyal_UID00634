@@ -1,4 +1,5 @@
 import type { GitHubUser } from '@app-types';
+import { AUTH_ERRORS } from '@constants';
 import {
     createAsyncThunk,
     createListenerMiddleware,
@@ -33,7 +34,8 @@ export const loginUser = createAsyncThunk<
         const user = await loginWithPat(username, token);
         return { user, token: token.trim() };
     } catch (err) {
-        const message = err instanceof Error ? err.message : 'Login failed';
+        const message =
+            err instanceof Error ? err.message : AUTH_ERRORS.LOGIN_FAILED;
         return rejectWithValue(message);
     }
 });
@@ -61,9 +63,8 @@ const authSlice = createSlice({
                 state.loading = false;
             })
             .addCase(followGitHubUser.fulfilled, (state) => {
-                if (state.user && state.token) {
+                if (state.user) {
                     state.user.following += 1;
-                    saveAuth({ user: state.user, token: state.token });
                 }
             });
     },
@@ -73,6 +74,17 @@ export const { logout } = authSlice.actions;
 export const authReducer = authSlice.reducer;
 
 export const authListenerMiddleware = createListenerMiddleware();
+
+authListenerMiddleware.startListening({
+    actionCreator: loginUser.fulfilled,
+    effect: (_action, listenerApi) => {
+        const { user, token } = (listenerApi.getState() as { auth: AuthState })
+            .auth;
+        if (user && token) {
+            saveAuth({ user, token });
+        }
+    },
+});
 
 authListenerMiddleware.startListening({
     actionCreator: followGitHubUser.fulfilled,

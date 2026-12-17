@@ -1,7 +1,9 @@
 import type { GitHubUser } from '@app-types';
-import { GITHUB_API_BASE_URL } from '@constants';
-
-const GITHUB_USER_URL = `${GITHUB_API_BASE_URL}/user`;
+import {
+    AUTH_ERRORS,
+    GITHUB_API_ENDPOINTS,
+    GITHUB_API_ERRORS,
+} from '@constants';
 
 /**
  * Authenticates a GitHub user via Personal Access Token and verifies that the
@@ -18,31 +20,27 @@ export const loginWithPat = async (
     let response: Response;
 
     try {
-        response = await fetch(GITHUB_USER_URL, {
+        response = await fetch(GITHUB_API_ENDPOINTS.AUTH_USER, {
             headers: {
                 Authorization: `Bearer ${token.trim()}`,
             },
         });
     } catch {
-        throw new Error(
-            'Unable to connect to GitHub. Check your internet connection.',
-        );
+        throw new Error(GITHUB_API_ERRORS.NETWORK);
     }
 
     if (response.status === 401) {
-        throw new Error('Invalid or expired Personal Access Token');
+        throw new Error(AUTH_ERRORS.INVALID_CREDENTIALS);
     }
 
     if (!response.ok) {
-        throw new Error('GitHub authentication failed. Please try again.');
+        throw new Error(GITHUB_API_ERRORS.AUTH_FAILED);
     }
 
     const user = (await response.json()) as GitHubUser;
 
     if (user.login.toLowerCase() !== username.trim().toLowerCase()) {
-        throw new Error(
-            'Username does not match the provided Personal Access Token.',
-        );
+        throw new Error(AUTH_ERRORS.INVALID_CREDENTIALS);
     }
 
     return user;

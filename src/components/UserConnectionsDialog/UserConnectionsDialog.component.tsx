@@ -15,6 +15,8 @@ import {
     Typography,
 } from '@mui/material';
 
+import { SEARCH_CONFIG } from '@constants';
+
 import {
     LoaderBox,
     StyledDialogContent,
@@ -74,7 +76,7 @@ export const UserConnectionsDialog = ({
                         dataLength={users.length}
                         next={onLoadMore}
                         hasMore={hasMore}
-                        scrollThreshold={0.8}
+                        scrollThreshold={SEARCH_CONFIG.SCROLL_THRESHOLD}
                         scrollableTarget={scrollContainerId}
                         style={{ overflow: 'visible' }}
                         loader={
