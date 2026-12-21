@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 
 import { Refresh } from '@mui/icons-material';
-import { Button, Container, Stack, Typography } from '@mui/material';
+import { Button, Stack, Typography } from '@mui/material';
 
 import type { GitHubUserSummary } from '@app-types';
 import { SuggestionsBox } from '@components';
+import { GITHUB_API_ERRORS, SUGGESTIONS_CONFIG } from '@constants';
 import { fetchSuggestedUsers } from '@services';
 import { showSnackbar, useAppDispatch, useAppSelector } from '@store';
-
-const VISIBLE_COUNT = 3;
 
 export const Suggestions = () => {
     const dispatch = useAppDispatch();
@@ -21,12 +20,12 @@ export const Suggestions = () => {
         setLoading(true);
         try {
             const data = await fetchSuggestedUsers(
-                Math.floor(Math.random() * 1000),
+                Math.floor(Math.random() * SUGGESTIONS_CONFIG.MAX_RANDOM_SINCE),
                 token,
                 signal,
             );
-            setVisible(data.slice(0, VISIBLE_COUNT));
-            setPool(data.slice(VISIBLE_COUNT));
+            setVisible(data.slice(0, SUGGESTIONS_CONFIG.VISIBLE_COUNT));
+            setPool(data.slice(SUGGESTIONS_CONFIG.VISIBLE_COUNT));
             setLoading(false);
         } catch (err: unknown) {
             if (err instanceof DOMException && err.name === 'AbortError') {
@@ -37,7 +36,7 @@ export const Suggestions = () => {
                     message:
                         err instanceof Error
                             ? err.message
-                            : 'Failed to load suggestions.',
+                            : GITHUB_API_ERRORS.FETCH_SUGGESTIONS,
                     severity: 'error',
                 }),
             );
@@ -53,9 +52,9 @@ export const Suggestions = () => {
     }, [token]);
 
     const handleRefresh = () => {
-        if (pool.length >= VISIBLE_COUNT) {
-            setVisible(pool.slice(0, VISIBLE_COUNT));
-            setPool(pool.slice(VISIBLE_COUNT));
+        if (pool.length >= SUGGESTIONS_CONFIG.VISIBLE_COUNT) {
+            setVisible(pool.slice(0, SUGGESTIONS_CONFIG.VISIBLE_COUNT));
+            setPool(pool.slice(SUGGESTIONS_CONFIG.VISIBLE_COUNT));
         } else {
             void loadSuggestions();
         }
@@ -73,39 +72,37 @@ export const Suggestions = () => {
     };
 
     return (
-        <Container maxWidth="md">
-            <Stack spacing={4} py={4}>
-                <Stack
-                    direction="row"
-                    justifyContent="space-between"
-                    alignItems="center"
-                    spacing={2}
-                >
-                    <Stack spacing={0.5}>
-                        <Typography variant="h2" component="h1">
-                            Who to follow
-                        </Typography>
-                        <Typography variant="body1" color="text.secondary">
-                            Discover interesting GitHub accounts.
-                        </Typography>
-                    </Stack>
-
-                    <Button
-                        variant="outlined"
-                        startIcon={<Refresh />}
-                        onClick={handleRefresh}
-                        disabled={loading}
-                    >
-                        Refresh
-                    </Button>
+        <Stack spacing={4}>
+            <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="center"
+                spacing={2}
+            >
+                <Stack spacing={0.5}>
+                    <Typography variant="h2" component="h1">
+                        Who to follow
+                    </Typography>
+                    <Typography variant="body1" color="text.secondary">
+                        Discover interesting GitHub accounts.
+                    </Typography>
                 </Stack>
 
-                <SuggestionsBox
-                    users={visible}
-                    loading={loading}
-                    onDismiss={handleDismiss}
-                />
+                <Button
+                    variant="outlined"
+                    startIcon={<Refresh />}
+                    onClick={handleRefresh}
+                    disabled={loading}
+                >
+                    Refresh
+                </Button>
             </Stack>
-        </Container>
+
+            <SuggestionsBox
+                users={visible}
+                loading={loading}
+                onDismiss={handleDismiss}
+            />
+        </Stack>
     );
 };

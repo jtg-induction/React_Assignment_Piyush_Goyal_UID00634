@@ -4,21 +4,15 @@ import { useNavigate } from 'react-router-dom';
 
 import type { GitHubUserSummary } from '@app-types';
 import { UserConnectionsDialog } from '@components';
-import { ROUTES } from '@constants';
+import { GITHUB_API_DEFAULTS, GITHUB_API_ERRORS, ROUTES } from '@constants';
 import { fetchUserConnections } from '@services';
 import { showSnackbar, useAppDispatch, useAppSelector } from '@store';
 
 import type { UserConnectionsContainerProps } from './UserConnections.type';
 
-const PAGE_SIZE = 30;
+export const UserConnections = (props: UserConnectionsContainerProps) => {
+    const { open, onClose, username, type, totalCount } = props;
 
-export const UserConnections = ({
-    open,
-    onClose,
-    username,
-    type,
-    totalCount,
-}: UserConnectionsContainerProps) => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const token = useAppSelector((state) => state.auth.token);
@@ -44,7 +38,7 @@ export const UserConnections = ({
         fetchUserConnections(username, type, page, token, controller.signal)
             .then((data) => {
                 setUsers((prev) => (page === 1 ? data : [...prev, ...data]));
-                setHasMorePages(data.length === PAGE_SIZE);
+                setHasMorePages(data.length === GITHUB_API_DEFAULTS.PER_PAGE);
                 setLoading(false);
             })
             .catch((err: unknown) => {
@@ -56,7 +50,7 @@ export const UserConnections = ({
                         message:
                             err instanceof Error
                                 ? err.message
-                                : `Failed to load ${type}.`,
+                                : GITHUB_API_ERRORS.FETCH_CONNECTIONS(type),
                         severity: 'error',
                     }),
                 );

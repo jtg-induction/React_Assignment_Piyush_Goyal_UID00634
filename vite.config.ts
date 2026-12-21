@@ -22,7 +22,7 @@ const commonConfig: UserConfig = {
                     if (/\.(webp|jpe?g|png)$/.test(name ?? '')) {
                         return 'assets/images/[name]-[hash][extname]';
                     }
-                    if (/\.(woff2|ttf)$/.test(name ?? ''))
+                    if (/\.(woff2)$/.test(name ?? ''))
                         return 'assets/fonts/[name]-[hash][extname]';
                     return '[name]-[hash][extname]';
                 },

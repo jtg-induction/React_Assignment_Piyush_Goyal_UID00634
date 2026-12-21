@@ -25,13 +25,15 @@ import type { UserInfoCardProps } from './UserInfoCard.type';
 const formatUrl = (url: string) =>
     /^https?:\/\//i.test(url) ? url : `https://${url}`;
 
-export const UserInfoCard = ({
-    user,
-    showFollowButton = false,
-    followLoading = false,
-    onFollow,
-    onStatClick,
-}: UserInfoCardProps) => {
+export const UserInfoCard = (props: UserInfoCardProps) => {
+    const {
+        user,
+        showFollowButton = false,
+        followLoading = false,
+        onFollow,
+        onStatClick,
+    } = props;
+
     const stats: {
         label: string;
         type: ConnectionType;

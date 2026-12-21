@@ -1,9 +1,9 @@
 import type { GitHubUser, GitHubUserSummary } from '@app-types';
-import { GITHUB_API_BASE_URL } from '@constants';
-
-const GITHUB_USERS_URL = `${GITHUB_API_BASE_URL}/users`;
-const GITHUB_SEARCH_USERS_URL = `${GITHUB_API_BASE_URL}/search/users`;
-const GITHUB_FOLLOWING_URL = `${GITHUB_API_BASE_URL}/user/following`;
+import {
+    GITHUB_API_DEFAULTS,
+    GITHUB_API_ENDPOINTS,
+    GITHUB_API_ERRORS,
+} from '@constants';
 
 export type ConnectionType = 'followers' | 'following';
 
@@ -47,9 +47,7 @@ const requestGitHub = async <T>(
         if (err instanceof DOMException && err.name === 'AbortError') {
             throw err;
         }
-        throw new Error(
-            'Unable to connect to GitHub. Check your internet connection.',
-        );
+        throw new Error(GITHUB_API_ERRORS.NETWORK);
     }
 
     if (!response.ok) {
@@ -74,13 +72,13 @@ export const fetchGitHubUser = (
     const trimmed = username.trim();
 
     return requestGitHub<GitHubUser>(
-        `${GITHUB_USERS_URL}/${encodeURIComponent(trimmed)}`,
+        `${GITHUB_API_ENDPOINTS.USERS}/${encodeURIComponent(trimmed)}`,
         {
             token,
             statusMessages: {
-                404: `User "${trimmed}" was not found.`,
+                404: GITHUB_API_ERRORS.USER_NOT_FOUND(trimmed),
             },
-            fallbackError: 'Failed to fetch GitHub user. Please try again.',
+            fallbackError: GITHUB_API_ERRORS.FETCH_USER,
         },
     );
 };
@@ -90,23 +88,19 @@ export const searchGitHubUsers = (
     page: number,
     token?: string | null,
     signal?: AbortSignal,
-): Promise<SearchUsersResponse> => {
-    const rateLimitMessage =
-        'GitHub search rate limit exceeded. Try again shortly.';
-
-    return requestGitHub<SearchUsersResponse>(
-        `${GITHUB_SEARCH_USERS_URL}?q=${encodeURIComponent(query.trim())}&per_page=30&page=${page}`,
+): Promise<SearchUsersResponse> =>
+    requestGitHub<SearchUsersResponse>(
+        `${GITHUB_API_ENDPOINTS.SEARCH_USERS}?q=${encodeURIComponent(query.trim())}&per_page=${GITHUB_API_DEFAULTS.PER_PAGE}&page=${page}`,
         {
             token,
             signal,
             statusMessages: {
-                403: rateLimitMessage,
-                429: rateLimitMessage,
+                403: GITHUB_API_ERRORS.SEARCH_RATE_LIMIT,
+                429: GITHUB_API_ERRORS.SEARCH_RATE_LIMIT,
             },
-            fallbackError: 'Failed to search GitHub users. Please try again.',
+            fallbackError: GITHUB_API_ERRORS.SEARCH_USERS,
         },
     );
-};
 
 export const fetchUserConnections = (
     username: string,
@@ -116,20 +110,17 @@ export const fetchUserConnections = (
     signal?: AbortSignal,
 ): Promise<GitHubUserSummary[]> =>
     requestGitHub<GitHubUserSummary[]>(
-        `${GITHUB_USERS_URL}/${encodeURIComponent(username.trim())}/${type}?per_page=30&page=${page}`,
+        `${GITHUB_API_ENDPOINTS.USERS}/${encodeURIComponent(username.trim())}/${type}?per_page=${GITHUB_API_DEFAULTS.PER_PAGE}&page=${page}`,
         {
             token,
             signal,
-            fallbackError: `Failed to fetch ${type}. Please try again.`,
+            fallbackError: GITHUB_API_ERRORS.FETCH_CONNECTIONS(type),
         },
     );
 
-export const followUser = (username: string, token: string): Promise<void> => {
-    const permissionMessage =
-        'Missing permission to follow users. Ensure your PAT has the "user:follow" scope.';
-
-    return requestGitHub<void>(
-        `${GITHUB_FOLLOWING_URL}/${encodeURIComponent(username.trim())}`,
+export const followUser = (username: string, token: string): Promise<void> =>
+    requestGitHub<void>(
+        `${GITHUB_API_ENDPOINTS.FOLLOWING}/${encodeURIComponent(username.trim())}`,
         {
             token,
             method: 'PUT',
@@ -137,32 +128,27 @@ export const followUser = (username: string, token: string): Promise<void> => {
                 'Content-Length': '0',
             },
             statusMessages: {
-                403: permissionMessage,
-                404: permissionMessage,
+                403: GITHUB_API_ERRORS.FOLLOW_PERMISSION,
+                404: GITHUB_API_ERRORS.FOLLOW_PERMISSION,
             },
-            fallbackError: 'Failed to follow user. Please try again.',
+            fallbackError: GITHUB_API_ERRORS.FOLLOW_USER,
         },
     );
-};
 
 export const fetchSuggestedUsers = (
     since: number,
     token?: string | null,
     signal?: AbortSignal,
-): Promise<GitHubUserSummary[]> => {
-    const rateLimitMessage =
-        'GitHub API rate limit exceeded. Try again shortly.';
-
-    return requestGitHub<GitHubUserSummary[]>(
-        `${GITHUB_USERS_URL}?since=${since}&per_page=30`,
+): Promise<GitHubUserSummary[]> =>
+    requestGitHub<GitHubUserSummary[]>(
+        `${GITHUB_API_ENDPOINTS.USERS}?since=${since}&per_page=${GITHUB_API_DEFAULTS.PER_PAGE}`,
         {
             token,
             signal,
             statusMessages: {
-                403: rateLimitMessage,
-                429: rateLimitMessage,
+                403: GITHUB_API_ERRORS.SUGGESTIONS_RATE_LIMIT,
+                429: GITHUB_API_ERRORS.SUGGESTIONS_RATE_LIMIT,
             },
-            fallbackError: 'Failed to load user suggestions. Please try again.',
+            fallbackError: GITHUB_API_ERRORS.FETCH_SUGGESTIONS,
         },
     );
-};

@@ -9,21 +9,27 @@ import {
     Typography,
 } from '@mui/material';
 
+import { SEARCH_CONFIG } from '@constants';
+
 import { SearchField } from './UserSearchBox.style';
 import type { UserSearchBoxProps } from './UserSearchBox.type';
 
-export const UserSearchBox = ({
-    open,
-    inputValue,
-    options,
-    loading,
-    onInputChange,
-    onSelectUser,
-    onLoadMore,
-}: UserSearchBoxProps) => {
+export const UserSearchBox = (props: UserSearchBoxProps) => {
+    const {
+        open,
+        inputValue,
+        options,
+        loading,
+        onInputChange,
+        onSelectUser,
+        onLoadMore,
+    } = props;
     const handleListboxScroll = (e: UIEvent<HTMLUListElement>) => {
         const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
-        if (scrollTop + clientHeight >= scrollHeight * 0.8) {
+        if (
+            scrollTop + clientHeight >=
+            scrollHeight * SEARCH_CONFIG.SCROLL_THRESHOLD
+        ) {
             onLoadMore();
         }
     };
@@ -51,8 +57,8 @@ export const UserSearchBox = ({
             slotProps={{
                 listbox: { onScroll: handleListboxScroll },
             }}
-            renderOption={(props, option) => (
-                <li {...props} key={option.id}>
+            renderOption={(optionProps, option) => (
+                <li {...optionProps} key={option.id}>
                     <Stack direction="row" spacing={1.5} alignItems="center">
                         <Avatar src={option.avatar_url} alt={option.login} />
                         <Typography variant="body2">@{option.login}</Typography>

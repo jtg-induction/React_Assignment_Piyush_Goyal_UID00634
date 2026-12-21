@@ -15,6 +15,8 @@ import {
     Typography,
 } from '@mui/material';
 
+import { SEARCH_CONFIG } from '@constants';
+
 import {
     LoaderBox,
     StyledDialogContent,
@@ -23,17 +25,18 @@ import {
 } from './UserConnectionsDialog.style';
 import type { UserConnectionsDialogProps } from './UserConnectionsDialog.type';
 
-export const UserConnectionsDialog = ({
-    open,
-    onClose,
-    type,
-    totalCount,
-    users,
-    loading,
-    hasMore,
-    onLoadMore,
-    onUserSelect,
-}: UserConnectionsDialogProps) => {
+export const UserConnectionsDialog = (props: UserConnectionsDialogProps) => {
+    const {
+        open,
+        onClose,
+        type,
+        totalCount,
+        users,
+        loading,
+        hasMore,
+        onLoadMore,
+        onUserSelect,
+    } = props;
     const scrollContainerId = useId();
     const title = type === 'followers' ? 'Followers' : 'Following';
 
@@ -74,7 +77,7 @@ export const UserConnectionsDialog = ({
                         dataLength={users.length}
                         next={onLoadMore}
                         hasMore={hasMore}
-                        scrollThreshold={0.8}
+                        scrollThreshold={SEARCH_CONFIG.SCROLL_THRESHOLD}
                         scrollableTarget={scrollContainerId}
                         style={{ overflow: 'visible' }}
                         loader={
