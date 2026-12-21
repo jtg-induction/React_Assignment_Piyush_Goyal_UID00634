@@ -4,20 +4,15 @@ import { useNavigate } from 'react-router-dom';
 
 import type { GitHubUserSummary } from '@app-types';
 import { UserConnectionsDialog } from '@components';
-import { GITHUB_API_ERRORS, ROUTES } from '@constants';
-import { GITHUB_API_DEFAULTS } from '@constants';
+import { GITHUB_API_DEFAULTS, GITHUB_API_ERRORS, ROUTES } from '@constants';
 import { fetchUserConnections } from '@services';
 import { showSnackbar, useAppDispatch, useAppSelector } from '@store';
 
 import type { UserConnectionsContainerProps } from './UserConnections.type';
 
-export const UserConnections = ({
-    open,
-    onClose,
-    username,
-    type,
-    totalCount,
-}: UserConnectionsContainerProps) => {
+export const UserConnections = (props: UserConnectionsContainerProps) => {
+    const { open, onClose, username, type, totalCount } = props;
+
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const token = useAppSelector((state) => state.auth.token);

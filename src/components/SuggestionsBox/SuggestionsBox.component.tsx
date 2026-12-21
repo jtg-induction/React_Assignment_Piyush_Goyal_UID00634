@@ -17,11 +17,9 @@ import {
 } from './SuggestionsBox.style';
 import type { SuggestionsBoxProps } from './SuggestionsBox.type';
 
-export const SuggestionsBox = ({
-    users,
-    loading,
-    onDismiss,
-}: SuggestionsBoxProps) => {
+export const SuggestionsBox = (props: SuggestionsBoxProps) => {
+    const { users, loading, onDismiss } = props;
+
     if (loading) {
         return (
             <LoaderBox>

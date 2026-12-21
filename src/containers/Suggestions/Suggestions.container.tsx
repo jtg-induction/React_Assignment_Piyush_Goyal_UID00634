@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { Refresh } from '@mui/icons-material';
-import { Button, Container, Stack, Typography } from '@mui/material';
+import { Button, Stack, Typography } from '@mui/material';
 
 import type { GitHubUserSummary } from '@app-types';
 import { SuggestionsBox } from '@components';
@@ -72,39 +72,37 @@ export const Suggestions = () => {
     };
 
     return (
-        <Container maxWidth="md">
-            <Stack spacing={4} py={4}>
-                <Stack
-                    direction="row"
-                    justifyContent="space-between"
-                    alignItems="center"
-                    spacing={2}
-                >
-                    <Stack spacing={0.5}>
-                        <Typography variant="h2" component="h1">
-                            Who to follow
-                        </Typography>
-                        <Typography variant="body1" color="text.secondary">
-                            Discover interesting GitHub accounts.
-                        </Typography>
-                    </Stack>
-
-                    <Button
-                        variant="outlined"
-                        startIcon={<Refresh />}
-                        onClick={handleRefresh}
-                        disabled={loading}
-                    >
-                        Refresh
-                    </Button>
+        <Stack spacing={4}>
+            <Stack
+                direction="row"
+                justifyContent="space-between"
+                alignItems="center"
+                spacing={2}
+            >
+                <Stack spacing={0.5}>
+                    <Typography variant="h2" component="h1">
+                        Who to follow
+                    </Typography>
+                    <Typography variant="body1" color="text.secondary">
+                        Discover interesting GitHub accounts.
+                    </Typography>
                 </Stack>
 
-                <SuggestionsBox
-                    users={visible}
-                    loading={loading}
-                    onDismiss={handleDismiss}
-                />
+                <Button
+                    variant="outlined"
+                    startIcon={<Refresh />}
+                    onClick={handleRefresh}
+                    disabled={loading}
+                >
+                    Refresh
+                </Button>
             </Stack>
-        </Container>
+
+            <SuggestionsBox
+                users={visible}
+                loading={loading}
+                onDismiss={handleDismiss}
+            />
+        </Stack>
     );
 };

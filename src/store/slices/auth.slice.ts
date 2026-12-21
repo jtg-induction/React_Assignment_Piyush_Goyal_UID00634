@@ -4,6 +4,7 @@ import {
     createAsyncThunk,
     createListenerMiddleware,
     createSlice,
+    isFulfilled,
 } from '@reduxjs/toolkit';
 import { loginWithPat } from '@services';
 import { type AuthSession, clearAuth, loadAuth, saveAuth } from '@utils';
@@ -76,18 +77,7 @@ export const authReducer = authSlice.reducer;
 export const authListenerMiddleware = createListenerMiddleware();
 
 authListenerMiddleware.startListening({
-    actionCreator: loginUser.fulfilled,
-    effect: (_action, listenerApi) => {
-        const { user, token } = (listenerApi.getState() as { auth: AuthState })
-            .auth;
-        if (user && token) {
-            saveAuth({ user, token });
-        }
-    },
-});
-
-authListenerMiddleware.startListening({
-    actionCreator: followGitHubUser.fulfilled,
+    matcher: isFulfilled(followGitHubUser, loginUser),
     effect: (_action, listenerApi) => {
         const { user, token } = (listenerApi.getState() as { auth: AuthState })
             .auth;

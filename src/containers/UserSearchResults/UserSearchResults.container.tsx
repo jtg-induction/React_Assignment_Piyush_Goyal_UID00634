@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 import { useSearchParams } from 'react-router-dom';
 
-import { Box, CircularProgress, Typography } from '@mui/material';
+import { CircularProgress, Typography } from '@mui/material';
 
 import { Profile } from '@containers';
 import {
@@ -54,20 +54,13 @@ export const UserSearchResults = () => {
         );
     }
 
-    return (
-        <Box
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
-            minHeight="75vh"
-        >
-            {!username && (
-                <Typography variant="body1" color="text.secondary">
-                    Search for any GitHub username to view their profile.
-                </Typography>
-            )}
+    if (!username) {
+        return (
+            <Typography variant="body1" color="text.secondary">
+                Search for any GitHub username to view their profile.
+            </Typography>
+        );
+    }
 
-            {username && loading && <CircularProgress />}
-        </Box>
-    );
+    return loading ? <CircularProgress /> : null;
 };

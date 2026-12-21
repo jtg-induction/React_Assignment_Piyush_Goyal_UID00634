@@ -25,17 +25,18 @@ import {
 } from './UserConnectionsDialog.style';
 import type { UserConnectionsDialogProps } from './UserConnectionsDialog.type';
 
-export const UserConnectionsDialog = ({
-    open,
-    onClose,
-    type,
-    totalCount,
-    users,
-    loading,
-    hasMore,
-    onLoadMore,
-    onUserSelect,
-}: UserConnectionsDialogProps) => {
+export const UserConnectionsDialog = (props: UserConnectionsDialogProps) => {
+    const {
+        open,
+        onClose,
+        type,
+        totalCount,
+        users,
+        loading,
+        hasMore,
+        onLoadMore,
+        onUserSelect,
+    } = props;
     const scrollContainerId = useId();
     const title = type === 'followers' ? 'Followers' : 'Following';
 

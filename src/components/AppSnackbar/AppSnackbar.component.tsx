@@ -6,12 +6,9 @@ import { SNACKBAR_AUTO_HIDE_DURATION_MS } from '@constants';
 
 import type { AppSnackbarProps } from './AppSnackbar.type';
 
-export const AppSnackbar = ({
-    open,
-    message,
-    severity = 'info',
-    onClose,
-}: AppSnackbarProps) => {
+export const AppSnackbar = (props: AppSnackbarProps) => {
+    const { open, message, severity = 'info', onClose } = props;
+
     const handleClose = (
         _event?: SyntheticEvent | Event,
         reason?: SnackbarCloseReason,

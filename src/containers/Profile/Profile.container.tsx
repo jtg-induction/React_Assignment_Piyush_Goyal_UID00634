@@ -9,12 +9,14 @@ import { useAppSelector } from '@store';
 
 import type { ProfileContainerProps } from './Profile.type';
 
-export const Profile = ({
-    user: userProp,
-    showFollowButton = false,
-    followLoading = false,
-    onFollow,
-}: ProfileContainerProps) => {
+export const Profile = (props: ProfileContainerProps) => {
+    const {
+        user: userProp,
+        showFollowButton = false,
+        followLoading = false,
+        onFollow,
+    } = props;
+
     const authUser = useAppSelector((state) => state.auth.user);
     const user = userProp ?? authUser;
     const [connectionType, setConnectionType] = useState<ConnectionType | null>(
@@ -24,13 +26,7 @@ export const Profile = ({
     if (!user) return null;
 
     return (
-        <Box
-            key={user.login}
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
-            minHeight="75vh"
-        >
+        <Box key={user.login}>
             <UserInfoCard
                 user={user}
                 showFollowButton={showFollowButton}

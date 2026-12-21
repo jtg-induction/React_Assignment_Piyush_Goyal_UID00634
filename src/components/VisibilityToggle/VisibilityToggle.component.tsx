@@ -6,21 +6,21 @@ import type { VisibilityToggleProps } from './VisibilityToggle.type';
 /**
  * Reusable end-adornment toggle for showing or hiding sensitive input values.
  */
-export const VisibilityToggle = ({
-    visible,
-    onToggle,
-    disabled = false,
-    ariaLabel,
-}: VisibilityToggleProps) => (
-    <InputAdornment position="end">
-        <IconButton
-            type="button"
-            aria-label={ariaLabel ?? (visible ? 'Hide value' : 'Show value')}
-            onClick={onToggle}
-            disabled={disabled}
-            edge="end"
-        >
-            {visible ? <VisibilityOff /> : <Visibility />}
-        </IconButton>
-    </InputAdornment>
-);
+export const VisibilityToggle = (props: VisibilityToggleProps) => {
+    const { visible, onToggle, disabled = false, ariaLabel } = props;
+    return (
+        <InputAdornment position="end">
+            <IconButton
+                type="button"
+                aria-label={
+                    ariaLabel ?? (visible ? 'Hide value' : 'Show value')
+                }
+                onClick={onToggle}
+                disabled={disabled}
+                edge="end"
+            >
+                {visible ? <VisibilityOff /> : <Visibility />}
+            </IconButton>
+        </InputAdornment>
+    );
+};
